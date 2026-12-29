@@ -135,16 +135,16 @@ if (R.report) {
   const REASON = { size: "첨부가 너무 큽니다. 몇 개를 빼고 다시 보내 주세요.", type: "받을 수 없는 파일이 있습니다. 그림, 저장 파일, ZIP만 첨부해 주세요.", storage: "지금은 첨부를 받을 수 없습니다. 첨부를 빼고 글만 보내 주세요.", full: "오늘 받을 수 있는 신고가 모두 찼습니다. 내일 다시 보내 주세요.", busy: "신고가 몰리고 있습니다. 잠시 뒤 다시 보내 주세요." };
   form.addEventListener("submit", async e => {
     e.preventDefault(); if (busy) return;
-    busy = send.disabled = true; say(files.length ? "보내는 중입니다. 파일이 크면 1분쯤 걸리니 이 페이지를 닫지 말아 주세요." : "보내는 중입니다. 이 페이지를 닫지 말아 주세요.");
+    busy = send.disabled = true; say("보내는 중입니다. 이 페이지를 닫지 말아 주세요.");
     try {
       const report = Object.fromEntries(new FormData(form)); report.files = [];
       for (const f of files) report.files.push({ name: f.name, data: await base64(f.blob) });
       const answer = await (await fetch(R.report, { method: "POST", body: JSON.stringify(report), signal: AbortSignal.timeout(120000) })).json();   // a plain text body: the web app cannot answer a preflight
       if (answer.ok) {
         files.forEach(f => f.image && URL.revokeObjectURL(f.image)); files = []; show(); form.reset();
-        say(`보내 주셔서 고맙습니다. 접수 번호는 ${answer.number}번입니다.`);
-      } else say(REASON[answer.reason] || "보내지 못했습니다. 적으신 내용은 그대로 있으니 잠시 뒤 다시 보내 주세요.", true);
-    } catch { say("보내졌는지 확인하지 못했습니다. 적으신 내용은 그대로 있으니 인터넷 연결을 확인하고 다시 보내 주세요.", true); }
+        say(`접수했습니다. 접수 번호는 ${answer.number}번입니다.`);
+      } else say(REASON[answer.reason] || "보내지 못했습니다. 잠시 뒤 다시 보내 주세요.", true);
+    } catch { say("보냈는지 확인하지 못했습니다. 인터넷 연결을 확인하고 다시 보내 주세요.", true); }
     busy = send.disabled = false;
   });
 }
