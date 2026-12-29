@@ -101,7 +101,6 @@ if (R.report) {
   $("#report").hidden = $("[data-report-link]").hidden = false; $("[data-issues]").href = R.issues;
   const say = (text, bad) => { said.textContent = text; said.classList.toggle("bad", !!bad); };
   $(R.bundle ? "[data-loose]" : "[data-bundle]").remove();
-  const kind = () => $$("[data-for]", form).forEach(e => { e.hidden = e.dataset.for !== form.kind.value; $$("input,select,textarea", e).forEach(i => { i.disabled = e.hidden; }); });
   const show = () => {
     list.replaceChildren(...files.map(f => {
       const li = el("li"), out = el("button", "빼기"); out.type = "button"; out.setAttribute("aria-label", `${f.name} 빼기`);
@@ -127,7 +126,6 @@ if (R.report) {
     show();
   };
   const base64 = blob => new Promise((done, fail) => { const r = new FileReader(); r.onload = () => done(r.result.split(",")[1] || ""); r.onerror = () => fail(r.error); r.readAsDataURL(blob); });
-  $$("[name=kind]", form).forEach(r => r.addEventListener("change", kind)); kind();
   $("[data-files-in]").addEventListener("change", e => { const given = [...e.target.files]; e.target.value = ""; add(given); });
   form.addEventListener("paste", e => { const given = [...(e.clipboardData?.files || [])]; if (given.length) { e.preventDefault(); add(given); } });
   const drop = $("[data-drop]");
@@ -143,7 +141,7 @@ if (R.report) {
       for (const f of files) report.files.push({ name: f.name, data: await base64(f.blob) });
       const answer = await (await fetch(R.report, { method: "POST", body: JSON.stringify(report), signal: AbortSignal.timeout(120000) })).json();   // a plain text body: the web app cannot answer a preflight
       if (answer.ok) {
-        files.forEach(f => f.image && URL.revokeObjectURL(f.image)); files = []; show(); const was = form.kind.value; form.reset(); form.kind.value = was;
+        files.forEach(f => f.image && URL.revokeObjectURL(f.image)); files = []; show(); form.reset();
         say(`보내 주셔서 고맙습니다. 접수 번호는 ${answer.number}번입니다.`);
       } else say(REASON[answer.reason] || "보내지 못했습니다. 적으신 내용은 그대로 있으니 잠시 뒤 다시 보내 주세요.", true);
     } catch { say("보내졌는지 확인하지 못했습니다. 적으신 내용은 그대로 있으니 인터넷 연결을 확인하고 다시 보내 주세요.", true); }
