@@ -28,18 +28,20 @@ code { font: 500 .92em/1.5 Consolas, monospace; padding: 1px 6px; border-radius:
 .button { display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 28px; border-radius: 4px; background: #fff; color: #9c2a00; font-size: 20px; font-weight: 600; text-decoration: none; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px #e0a080; transition: background .2s, box-shadow .2s; }
 .button:hover { background: #ffe9db; box-shadow: inset 0 0 0 3px #ffe9db, inset 0 0 0 4px var(--seal); }
 
-/* the title, laid out like the game's own: the painting over the whole window, the logo, a menu under it */
-.home { position: relative; display: grid; place-items: center; min-height: 100vh; min-height: 100svh; overflow: hidden; background: var(--deep); isolation: isolate; }
-.home picture, .home picture img, .home canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .home picture img { object-fit: cover; object-position: 50% 40%; } .home canvas { pointer-events: none; }
-.home::after { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 34em 60% at 50% 62%, rgb(38 8 3 / .72), rgb(38 8 3 / .36) 58%, transparent), linear-gradient(transparent 78%, var(--seal)); }
-.home-words { position: relative; z-index: 1; display: grid; justify-items: center; padding: 24px var(--pad) 40px; text-align: center; }
-.home h1 img { width: min(600px, 84vw, 62svh); } .home-lead { max-width: 24em; text-wrap: balance; margin: 14px 0 20px; font-size: clamp(17px, 1.35vw, 20px); font-weight: 600; line-height: 1.55; text-shadow: 0 1px 8px #240602, 0 0 2px #240602; }
-.home-menu { display: grid; width: min(330px, 82vw); } .home-menu .state { margin: 9px 0 10px; text-shadow: 0 1px 6px #240602; }
-.home-menu a:not(.button) { position: relative; padding: 9px 0; border-top: 1px solid var(--hair); font: 800 21px/1.4 var(--display); text-decoration: none; text-shadow: 0 1px 6px #240602; }
-.home-menu a:not(.button)::before, .home-menu a:not(.button)::after { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -4px; background: #ffd9a8; rotate: 45deg; opacity: 0; transition: opacity .2s; } .home-menu a::before { left: 44px; } .home-menu a::after { right: 44px; }
-.home-menu a:not(.button):is(:hover, :focus-visible) { background: rgb(84 19 9 / .6); } .home-menu a:not(.button):is(:hover, :focus-visible)::before, .home-menu a:not(.button):is(:hover, :focus-visible)::after { opacity: 1; }
-
-@media (max-aspect-ratio: 4/5) { .home-words { padding-top: 104px; } }   /* the rider's face stays above the logo */
+/* the title: Guan Yu and Lu Bu face each other in the fire, over the game's title painting; the logo above, the menu a row below them */
+.home { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: max(100svh, 620px); padding: 3.5svh var(--pad) 3svh; overflow: hidden; background: var(--deep); isolation: isolate; text-align: center; }
+.home-back, .home-fire, .home canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .home-back { object-position: 50% 80%; filter: brightness(.36) saturate(.85); } .home-fire { mix-blend-mode: screen; opacity: .85; } .home canvas { pointer-events: none; }
+.home-men img { position: absolute; bottom: 2svh; width: auto; max-width: none; height: min(84svh, 50vw); } .home-men img:first-child { left: calc(50% - min(90svh, 53vw)); } .home-men img:last-child { right: calc(50% - min(90svh, 53vw)); scale: -1 1; }
+.home::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, var(--seal) 3%, rgb(64 14 6 / .9) 20%, rgb(64 14 6 / .55) 33%, transparent 50%); }
+.home h1, .home-foot { position: relative; z-index: 1; } .home h1 img { width: min(46vw, 78svh, 700px); }
+.home-foot { display: grid; justify-items: center; } .home-lead { margin-bottom: 16px; font-size: clamp(17px, 1.5vw, 22px); font-weight: 600; line-height: 1.55; text-wrap: balance; text-shadow: 0 1px 8px #240602; } .home .button { width: min(330px, 82vw); }
+.home-menu { display: flex; margin-top: 14px; } .home-menu a { padding: 6px clamp(16px, 2.2vw, 34px); border-left: 1px solid var(--hair); font: 800 21px/1.4 var(--display); text-decoration: none; } .home-menu a:first-child { border-left: 0; } .home-menu a:hover { color: #ffd9a8; }
+.home-men img:first-child { animation: from-left .9s .1s cubic-bezier(.12, .8, .2, 1) both; } .home-men img:last-child { animation: from-right .9s .25s cubic-bezier(.12, .8, .2, 1) both; } .home-fire { animation: flare 1.8s both ease-out; }
+@keyframes from-left { from { transform: translateX(-60%); opacity: 0; } } @keyframes from-right { from { transform: translateX(-60%); opacity: 0; } } @keyframes flare { from { opacity: 0; } 30% { opacity: 1; } }
+@media (max-aspect-ratio: 1/1) {   /* upright windows: the two stand between the logo and the menu */
+  .home { justify-content: center; gap: 18px; padding-top: 40px; } .home h1 img { width: min(84vw, 620px); }
+  .home-men { position: relative; width: 100vw; height: 64vw; -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); } .home-men img { bottom: 0; height: 64vw; } .home-men img:first-child { left: -9vw; } .home-men img:last-child { right: -9vw; }
+}
 
 /* the plate */
 .book { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); }
@@ -149,11 +151,12 @@ footer { margin-top: 60px; padding: 24px var(--pad) 32px; border-top: 1px solid 
 /* narrow windows: the title says what the plate says, so only its chapters stay, a row at the foot of the window */
 @media (max-width: 1000px) {
   body { padding-bottom: 58px; } .book { display: block; }
-  .rail { position: static; height: auto; padding: 0; overflow: visible; background: none; } .rail > :not(nav) { display: none; } .home-words { padding-bottom: 84px; }
+  .rail { position: static; height: auto; padding: 0; overflow: visible; background: none; } .rail > :not(nav) { display: none; } .home { padding-bottom: 84px; }
   .rail nav { position: fixed; inset: auto 0 0; z-index: 20; display: flex; margin: 0; overflow-x: auto; background: var(--seal); color: #fff; scrollbar-width: none; } .rail nav a { flex: none; min-height: 58px; align-items: center; padding: 0 16px; border: 0; border-right: 1px solid var(--hair); font-size: 17px; } .rail nav small { display: none; } .rail nav .to-home { display: flex; padding: 0 12px; } .to-home img { width: 38px; height: 38px; } .rail nav a[aria-current] { box-shadow: inset 0 4px 0 #fff; }
 }
 @media (max-width: 700px) {
   body { font-size: 16px; } .head p { font-size: 17px; }
+  .home-menu { display: grid; grid-template-columns: 1fr 1fr; width: min(330px, 82vw); } .home-menu a { padding: 9px 0; } .home-menu a:nth-child(odd) { border-left: 0; } .home-menu a:nth-child(n + 3) { border-top: 1px solid var(--hair); }
   .about { grid-template-columns: minmax(0, 1fr); } .folds { grid-template-columns: 1fr 1fr; border-width: 6px; } .folds a:nth-child(4) { border-left: 1px solid var(--line); } .folds a:nth-child(odd) { border-left: 0; } .folds a:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .pages, .aside, .get, .report { grid-template-columns: minmax(0, 1fr); } .pages figure, .pages figure:nth-child(odd):not(.first) { margin: 0 0 30px; } .pages .first { margin: 0 calc(var(--pad) * -1) 30px; } .pages.pair figure + figure { margin-top: 30px; }
   .years li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .years b { color: var(--soft); font-size: 18px; } .years li .year-words, .years li .year-pictures, .years .wide .year-words, .years .wide .year-pictures { grid-column: 1; grid-row: auto; margin-top: 0; } .years li .year-pictures { margin-top: 12px; } .years .wide .year-pictures { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }

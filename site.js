@@ -39,9 +39,9 @@ function drift(canvas, count, born, step) {
 }
 const any = (a, b) => a + Math.random() * (b - a);
 
-/* sparks of the burning ships over the title */
-drift($("[data-embers]"), w => clamp(Math.round(w / 26), 16, 60),
-  (w, h, first) => ({ x: any(.3, 1.05) * w, y: first ? any(0, h) : h + 6, r: any(0, 6), k: any(.3, 1) }),
+/* sparks over the title */
+drift($("[data-embers]"), w => clamp(Math.round(w / 14), 30, 110),
+  (w, h, first) => ({ x: any(0, 1.05) * w, y: first ? any(0, h) : h + 6, r: any(0, 6), k: any(.3, 1) }),
   (g, p, dt, w, h) => {
     p.y -= (26 + 60 * p.k) * dt; p.r += dt * 1.4; p.x += (-14 + 16 * Math.sin(p.r)) * dt;
     g.globalAlpha = clamp(p.y / h, 0, .9) * (.55 + .35 * Math.sin(p.r * 3)); g.fillStyle = p.k > .65 ? "#ffd08a" : "#ff8a3c"; g.beginPath(); g.arc(p.x, p.y, .8 + 1.5 * p.k, 0, 7); g.fill();

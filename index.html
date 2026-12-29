@@ -24,19 +24,16 @@
 <a class="skip" href="#main">본문으로</a>
 
 <section class="home" id="home">
-  <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/title-tall.avif" width="900" height="1620"><img src="img/title.avif" width="2560" height="1440" alt="" fetchpriority="high"></picture>
+  <img class="home-back" src="img/title.avif" srcset="img/title-s.avif 900w, img/title.avif 1920w" sizes="100vw" width="1920" height="1080" alt="">
+  <img class="home-fire" src="img/light-fire.avif" width="1344" height="756" alt="">
   <canvas data-embers aria-hidden="true"></canvas>
-  <div class="home-words">
-    <h1><img src="img/logo.webp" width="760" height="385" alt="삼국지 V User Remake"></h1>
+  <h1><img src="img/logo.webp" width="760" height="385" alt="삼국지 V User Remake"></h1>
+  <div class="home-men"><img src="img/fig-1.webp" width="900" height="840" alt="언월도를 든 관우"><img src="img/fig-2.webp" width="900" height="840" alt="방천화극을 치켜든 여포"></div>
+  <div class="home-foot">
     <p class="home-lead">삼국지5의 규칙을 옮기고 화면과 조작을 새로 만든 유저 리메이크입니다.</p>
-    <nav class="home-menu" aria-label="시작 메뉴">
-      <a class="button" href="#download" data-get>다운로드</a>
-      <p class="state" data-state>첫 공개판을 준비하고 있습니다.</p>
-      <a href="#about">프로젝트 소개</a>
-      <a href="#features">게임 특징</a>
-      <a href="#all">전체 기능</a>
-      <a href="#report" data-report-link hidden>신고와 건의</a>
-    </nav>
+    <a class="button" href="#download" data-get>다운로드</a>
+    <p class="state" data-state>첫 공개판을 준비하고 있습니다.</p>
+    <nav class="home-menu" aria-label="시작 메뉴"><a href="#about">프로젝트 소개</a><a href="#features">게임 특징</a><a href="#all">전체 기능</a><a href="#report" data-report-link hidden>신고와 건의</a></nav>
   </div>
 </section>
 
@@ -126,15 +123,15 @@
       <figcaption><h3>포로</h3><p>사로잡은 장수는 등용하거나 가두거나 풀어 줍니다. 참수하면 그 형제와 배우자가 원한을 품습니다.</p></figcaption>
     </figure>
   </div>
-  <h3 class="turn">맡기는 전투</h3>
+  <h3 class="turn">자동 전투와 위임</h3>
   <div class="pages pair">
     <figure>
       <button type="button" data-zoom aria-label="자동 전투 화면 크게 보기"><img src="img/war-delegate.avif" srcset="img/war-delegate-s.avif 800w, img/war-delegate.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="양쪽 부대의 병력 막대가 보이는 공방전 창" loading="lazy" decoding="async"></button>
-      <figcaption><h3>자동 전투</h3><p>출진할 때 전투 전체를 장수들에게 맡깁니다. 날마다 줄어드는 병력과 계략, 일기토를 지켜보거나 결과만 볼 수 있습니다.</p></figcaption>
+      <figcaption><h3>자동 전투</h3><p>출진할 때 전투 전체를 위임합니다. 병력의 변화와 계략, 일기토를 날짜별로 지켜보거나 결과만 볼 수 있습니다.</p></figcaption>
     </figure>
     <figure>
-      <button type="button" data-zoom aria-label="싸우다가 맡기기 화면 크게 보기"><img src="img/war-stop.avif" srcset="img/war-stop-s.avif 800w, img/war-stop.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="오른쪽 아래에 위임 중단 단추가 있는 전장" loading="lazy" decoding="async"></button>
-      <figcaption><h3>싸우다가 맡기기</h3><p>직접 지휘하다가 한 부대나 모든 부대를 맡길 수 있습니다. 위임 중단을 누르면 다시 지휘를 가져옵니다.</p></figcaption>
+      <button type="button" data-zoom aria-label="부대 위임 화면 크게 보기"><img src="img/war-stop.avif" srcset="img/war-stop-s.avif 800w, img/war-stop.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="오른쪽 아래에 위임 중단 단추가 있는 전장" loading="lazy" decoding="async"></button>
+      <figcaption><h3>부대 위임</h3><p>전투 중에 한 부대나 모든 부대를 위임할 수 있습니다. 위임 중단을 누르면 다시 직접 지휘합니다.</p></figcaption>
     </figure>
   </div>
 </section>
@@ -167,7 +164,7 @@
       <button type="button" data-pause aria-pressed="false">멈춤</button>
     </figure>
     <div>
-      <h3>싸움 중의 일기토</h3>
+      <h3>전투 중 일기토</h3>
       <p>전투 중에 적장에게 일기토를 신청할 수 있습니다. 일기토의 승패는 두 부대의 전투에도 영향을 줍니다. 성격과 상황에 따라 주고받는 말도 달라집니다.</p>
       <h3>4월 무술대회</h3>
       <p>네 세력의 무장 여덟 명이 대진표에 올라 겨룹니다.</p>
@@ -304,12 +301,12 @@
     </li>
     <li class="wide">
       <b>해마다</b>
-      <div class="year-words"><h3>아이와 보내는 하루</h3><p>세 살부터 아홉 살까지 생일이 든 달마다 아이와 하루를 보냅니다. 함께 공부하거나 사냥을 가거나 저자로 나들이를 갑니다. 고른 일에 따라 자라는 능력이 다르고 나누는 말도 나이마다 다릅니다.</p></div>
+      <div class="year-words"><h3>공부, 사냥, 나들이</h3><p>세 살부터 아홉 살까지 생일이 든 달마다 아이와 하루를 보냅니다. 함께 공부하거나 사냥을 가거나 저자로 나들이를 갑니다. 고른 일에 따라 자라는 능력이 다르고 나누는 말도 나이마다 다릅니다.</p></div>
       <div class="year-pictures"><button type="button" data-zoom aria-label="아이와 보내는 하루 화면 크게 보기"><img src="img/family-day.avif" srcset="img/family-day-s.avif 800w, img/family-day.avif 1360w" sizes="(max-width: 1000px) 100vw, 80vw" width="1360" height="510" alt="네 살 생일에 공부, 사냥, 나들이를 고르는 창" loading="lazy" decoding="async"></button><button type="button" data-zoom aria-label="사냥 화면 크게 보기"><img src="img/family-hunt.avif" srcset="img/family-hunt-s.avif 800w, img/family-hunt.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="토끼를 보고 외치는 딸과 활을 잡아 주는 유비" loading="lazy" decoding="async"></button><button type="button" data-zoom aria-label="공부 화면 크게 보기"><img src="img/family-study.avif" srcset="img/family-study-s.avif 800w, img/family-study.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="아들에게 진법을 가르치는 유비" loading="lazy" decoding="async"></button></div>
     </li>
     <li>
       <b>성년</b>
-      <div class="year-words"><h3>장수가 된 아이</h3><p>성년이 되면 그동안 기른 능력을 지니고 부하로 들어옵니다. 다른 장수처럼 출진시킬 수 있습니다.</p></div>
+      <div class="year-words"><h3>자녀의 출사</h3><p>성년이 되면 그동안 기른 능력을 지니고 부하로 들어옵니다. 다른 장수처럼 출진시킬 수 있습니다.</p></div>
       <div class="year-pictures"><button type="button" data-zoom aria-label="성년 화면 크게 보기"><img src="img/family-grown.avif" srcset="img/family-grown-s.avif 800w, img/family-grown.avif 1600w" sizes="(max-width: 900px) 100vw, 46vw" width="1600" height="900" alt="성년이 된 아이가 인사하는 장면" loading="lazy" decoding="async"></button></div>
     </li>
   </ol>
@@ -378,7 +375,7 @@
     </figure>
     <figure>
       <button type="button" data-zoom aria-label="얼굴 고르기 화면 크게 보기"><img src="img/make-face.avif" srcset="img/make-face-s.avif 800w, img/make-face.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="리마스터 얼굴이 늘어선 선택 창" loading="lazy" decoding="async"></button>
-      <figcaption><h3>얼굴 고르기</h3><p>장수의 얼굴을 바꿉니다. 그림 파일을 폴더에 넣으면 내 그림도 얼굴로 쓸 수 있습니다.</p></figcaption>
+      <figcaption><h3>얼굴 변경</h3><p>장수의 얼굴을 바꿉니다. 그림 파일을 폴더에 넣으면 내 그림도 얼굴로 쓸 수 있습니다.</p></figcaption>
     </figure>
     <figure>
       <button type="button" data-zoom aria-label="게임 설정 화면 크게 보기"><img src="img/make-rules.avif" srcset="img/make-rules-s.avif 800w, img/make-rules.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="모드와 레벨, 수명을 고르는 게임 설정 창" loading="lazy" decoding="async"></button>
@@ -386,11 +383,11 @@
     </figure>
     <figure>
       <button type="button" data-zoom aria-label="군주 선택 화면 크게 보기"><img src="img/make-ruler.avif" srcset="img/make-ruler-s.avif 800w, img/make-ruler.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="중국 전도와 군주 목록이 보이는 군주 선택 화면" loading="lazy" decoding="async"></button>
-      <figcaption><h3>군주 선택</h3><p>군주 한 명으로 시작하거나 여러 군주를 함께 맡습니다. 군주를 고르지 않고 컴퓨터끼리 겨루는 것을 지켜볼 수도 있습니다.</p></figcaption>
+      <figcaption><h3>군주 선택</h3><p>군주 한 명으로 시작하거나 여러 군주를 함께 플레이합니다. 군주를 고르지 않고 컴퓨터끼리 겨루는 것을 지켜볼 수도 있습니다.</p></figcaption>
     </figure>
     <figure>
       <button type="button" data-zoom aria-label="사운드 모드 화면 크게 보기"><img src="img/make-sound.avif" srcset="img/make-sound-s.avif 800w, img/make-sound.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="곡 목록이 보이는 사운드 모드" loading="lazy" decoding="async"></button>
-      <figcaption><h3>사운드 모드</h3><p>모든 곡을 듣고 내 음악을 더합니다. 계절과 전투, 일기토에 흐를 곡을 정할 수 있습니다.</p></figcaption>
+      <figcaption><h3>사운드 모드</h3><p>모든 곡을 듣고 내 음악을 추가합니다. 계절과 전투, 일기토의 곡을 정할 수 있습니다.</p></figcaption>
     </figure>
   </div>
 </section>
@@ -398,16 +395,16 @@
 <section id="all">
   <header class="head"><h2>전체 기능</h2></header>
   <div class="all">
-    <div><h3>전장</h3><ul><li>진형 24종과 진형 변경</li><li>총대장과 참군의 범위</li><li>참군 전용 특기 26가지</li><li>불, 물, 낙석, 번개의 계략</li><li>함정 설치와 탐지</li><li>배반 권유</li><li>날짜마다 닿는 원군</li><li>군량고 놓기와 빼앗기</li><li>부상병의 회복</li><li>빼앗긴 성 되찾기</li><li>전투 전체를 맡기는 자동 전투</li><li>부대별 위임과 위임 중단</li><li>한 부대를 함께 노리는 컴퓨터</li></ul></div>
-    <div><h3>일기토</h3><ul><li>장수마다 다른 필살기</li><li>싸움과 함께 나오는 대사</li><li>전투 중의 일기토 신청</li><li>연습시합</li><li>토너먼트 8강과 16강</li><li>승자진출전</li><li>시합 성적 기록</li><li>속도 네 단계</li><li>4월 무술대회</li></ul></div>
+    <div><h3>전장</h3><ul><li>진형 24종과 진형 변경</li><li>총대장과 참군의 범위</li><li>참군 전용 특기 26가지</li><li>불, 물, 낙석, 번개의 계략</li><li>함정 설치와 탐지</li><li>배반 권유</li><li>날짜별 원군 도착</li><li>군량고 배치와 탈취</li><li>부상병의 회복</li><li>성 탈환</li><li>전투 전체를 위임하는 자동 전투</li><li>부대별 위임과 위임 중단</li><li>컴퓨터의 집중 공격</li></ul></div>
+    <div><h3>일기토</h3><ul><li>장수별 필살기</li><li>일기토 중 대사</li><li>전투 중의 일기토 신청</li><li>연습시합</li><li>토너먼트 8강과 16강</li><li>승자진출전</li><li>시합 성적 기록</li><li>속도 네 단계</li><li>4월 무술대회</li></ul></div>
     <div><h3>외교와 계략</h3><ul><li>동맹과 파기</li><li>공동 출병과 공동 연구</li><li>진상과 협박</li><li>몸값과 포로 교환</li><li>부족에게 공격 요청</li><li>견제 연합</li><li>군사의 파기 경고</li><li>작적, 구호, 선동, 공작, 풍문</li><li>매복과 수행</li></ul></div>
-    <div><h3>기술과 내정</h3><ul><li>진형 기술 연구</li><li>진형을 완성하면 얻는 새 행동</li><li>세력 고유 기술 21가지</li><li>명령마다 담당관 추천</li><li>내정 특기</li><li>역병, 메뚜기 떼, 홍수</li><li>반란의 진압과 설득</li><li>사계절 지도와 날씨</li><li>연표와 정보 지도</li></ul></div>
-    <div><h3>조정과 신하</h3><ul><li>천자 알현과 헌상</li><li>열다섯 단계의 관직</li><li>신하에게 관직 수여</li><li>정월 평의와 한 해의 목표</li><li>여러 명을 한 번에 포상</li><li>보물 수여와 몰수</li><li>연회</li><li>외교부터 군사까지 분야별 담당</li><li>열 가지 교육</li><li>남녀가 짝이 되는 교육</li></ul></div>
-    <div><h3>인연과 육아</h3><ul><li>혼인과 혼례</li><li>부부의 대화</li><li>임신과 탄생</li><li>이름 짓기</li><li>스승과 학습</li><li>아이와 보내는 하루</li><li>정월의 성장</li><li>성년과 등장</li><li>네 사람까지 맺는 의형제</li><li>부부와 의형제의 지원 공격</li><li>형제를 참수한 원수</li><li>혈연 창</li></ul></div>
-    <div><h3>장수</h3><ul><li>등장인물 1,088명</li><li>리마스터와 3DS 얼굴</li><li>특기 114가지</li><li>이름난 장수의 고유 특성</li><li>평지, 산악, 수상의 지형 적성</li><li>숙련과 능력 상승</li><li>새로 더한 보물</li><li>열전 812편</li></ul></div>
-    <div><h3>포로</h3><ul><li>등용, 가두기, 해방, 참수</li><li>사로잡힌 군주의 처분</li><li>달마다 떨어지는 충성</li><li>탈옥</li><li>도시를 되찾으면 풀려나는 장수</li></ul></div>
-    <div><h3>시나리오와 사건</h3><ul><li>시나리오 17개</li><li>도원결의, 적벽대전 등의 역사 사건</li><li>네 부족의 침입과 토벌</li><li>부족 장군의 귀순</li><li>부족만의 진형</li><li>할 때마다 다른 통일 회고</li><li>세력마다 다른 결말</li></ul></div>
-    <div><h3>편집과 설정</h3><ul><li>신무장 등록과 자동 채우기</li><li>신보물 등록</li><li>게임 안 편집과 되돌리기</li><li>내 얼굴 그림과 효과음</li><li>여덟 군주까지 함께 맡기</li><li>군주 없이 지켜보기</li><li>난이도, 수명, 연구 기간</li><li>목표와 기한을 정하는 종료 조건</li><li>내 음악과 상황별 곡</li><li>최근 열 칸의 자동 저장</li></ul></div>
+    <div><h3>기술과 내정</h3><ul><li>진형 기술 연구</li><li>연구를 마친 진형의 새 기능</li><li>세력 고유 기술 21가지</li><li>명령별 담당관 추천</li><li>내정 특기</li><li>역병, 메뚜기 떼, 홍수</li><li>반란의 진압과 설득</li><li>사계절 지도와 날씨</li><li>연표와 정보 지도</li></ul></div>
+    <div><h3>조정과 신하</h3><ul><li>천자 알현과 헌상</li><li>열다섯 단계의 관직</li><li>신하에게 관직 수여</li><li>정월 평의와 한 해의 목표</li><li>일괄 포상</li><li>보물 수여와 몰수</li><li>연회</li><li>외교부터 군사까지 분야별 담당</li><li>교육 10종</li><li>남녀 장수의 교육</li></ul></div>
+    <div><h3>인연과 육아</h3><ul><li>혼인과 혼례</li><li>부부의 대화</li><li>임신과 탄생</li><li>자녀 이름 짓기</li><li>스승과 학습</li><li>자녀와 공부, 사냥, 나들이</li><li>정월의 성장</li><li>성년과 등장</li><li>4인까지 의형제 결의</li><li>부부와 의형제의 지원 공격</li><li>형제를 참수한 세력과의 원한</li><li>혈연 창</li></ul></div>
+    <div><h3>장수</h3><ul><li>등장인물 1,088명</li><li>리마스터와 3DS 얼굴</li><li>특기 114가지</li><li>이름난 장수의 고유 특성</li><li>평지, 산악, 수상의 지형 적성</li><li>숙련과 능력 상승</li><li>추가 보물</li><li>열전 812편</li></ul></div>
+    <div><h3>포로</h3><ul><li>등용, 구금, 해방, 참수</li><li>사로잡힌 군주의 처분</li><li>포로의 충성 하락</li><li>탈옥</li><li>도시 탈환과 포로 구출</li></ul></div>
+    <div><h3>시나리오와 사건</h3><ul><li>시나리오 17개</li><li>도원결의, 적벽대전 등의 역사 사건</li><li>네 부족의 침입과 토벌</li><li>부족 장군의 귀순</li><li>부족 고유 진형</li><li>플레이 기록에 따른 통일 회고</li><li>세력별 결말</li></ul></div>
+    <div><h3>편집과 설정</h3><ul><li>신무장 등록과 자동 채우기</li><li>신보물 등록</li><li>게임 안 편집과 되돌리기</li><li>사용자 얼굴 그림과 효과음</li><li>군주 8명까지 동시 플레이</li><li>군주 없는 관전</li><li>난이도, 수명, 연구 기간</li><li>목표와 기한을 정하는 종료 조건</li><li>사용자 음악과 상황별 곡 지정</li><li>최근 열 칸의 자동 저장</li></ul></div>
   </div>
 </section>
 
