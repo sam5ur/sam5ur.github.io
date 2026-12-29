@@ -40,6 +40,7 @@
     <a href="#make">편집과 설정<small>새 장수, 보물</small></a>
     <a href="#all">전체 기능<small>분야별 목록</small></a>
     <a href="#start">실행과 단축키<small>Windows 10, 11</small></a>
+    <a href="#report" data-report-link hidden>신고와 건의<small>로그인 없이</small></a>
   </nav>
 </header>
 
@@ -416,7 +417,31 @@
     <div data-release hidden><dt>저장 옮기기</dt><dd>이전 폴더의 <code>userdata</code> 폴더를 새 폴더에 복사하면 됩니다.</dd></div>
   </dl>
   <div class="news" data-notes hidden><h3>업데이트 내역</h3></div>
-  <p data-issues hidden>오류를 찾으면 <a href="#" rel="noopener">신고 페이지</a>에 알려 주세요.</p>
+</section>
+
+<section id="report" hidden>
+  <header class="head"><h2>신고와 건의</h2><p>로그인 없이 보낼 수 있습니다. 보내신 글과 파일은 제작자만 봅니다.</p></header>
+  <form class="report" data-report>
+    <fieldset class="kind"><legend class="off">보낼 내용</legend>
+      <label><input type="radio" name="kind" value="bug" checked>버그 신고</label><label><input type="radio" name="kind" value="idea">건의</label>
+    </fieldset>
+    <label>어느 부분입니까?<select name="area"><option>실행과 설치</option><option>타이틀과 설정</option><option>지도와 명령</option><option>전장</option><option>일기토</option><option>장수와 인연</option><option>사건과 결말</option><option>편집과 등록</option><option>그림과 글자</option><option>소리</option><option>저장과 불러오기</option><option>그 밖</option></select></label>
+    <label data-for="bug">게임 버전<input name="version" maxlength="40" required placeholder="타이틀 화면 오른쪽 아래의 숫자"></label>
+    <label class="wide"><span data-for="bug">무슨 일이 생겼습니까?</span><span data-for="idea">어떻게 바뀌면 좋겠습니까?</span><textarea name="what" rows="5" maxlength="4000" required></textarea></label>
+    <label class="wide" data-for="bug">어떻게 하면 다시 생깁니까?<textarea name="steps" rows="3" maxlength="4000" placeholder="시나리오와 군주, 누른 순서"></textarea></label>
+    <label data-for="bug">얼마나 불편합니까?<select name="harm"><option>게임이 꺼지거나 멈춤</option><option>더 진행할 수 없음</option><option>진행은 되지만 잘못 동작함</option><option>글자나 그림이 어긋남</option></select></label>
+    <label data-for="bug">윈도우 버전과 그래픽 카드<input name="pc" maxlength="200" placeholder="실행이 안 되거나 그림이 깨질 때"></label>
+    <div class="wide drop" data-drop>
+      <label class="button line">스크린샷과 저장 파일 첨부<input type="file" data-files-in multiple accept=".png,.jpg,.jpeg,.webp,.s5,.json,.zip"></label>
+      <p>이곳에 끌어 놓거나 <kbd>Ctrl</kbd> <kbd>V</kbd>로 붙여 넣어도 됩니다. 여섯 개, 합쳐서 20MB까지 받습니다.</p>
+      <p data-for="bug" data-bundle hidden>게임에서 <kbd>F10</kbd>을 누르면 그때의 화면과 저장 파일, 기록이 zip 파일 하나로 묶여 <code>S5UR.exe</code> 옆의 <code>bug-reports</code> 폴더에 저장됩니다. 그 파일을 첨부해 주세요.</p>
+      <p data-for="bug" data-loose>게임에서 <kbd>F12</kbd>를 누르면 화면이 <code>userdata/screenshots</code>에 저장됩니다. <code>userdata/S5Remake</code>의 <code>SAVEDATA.S5</code>와 <code>SAVEDATA.S5.remake.json</code>을 함께 보내 주시면 같은 상황을 그대로 열어 볼 수 있습니다.</p>
+      <ul data-attached></ul>
+    </div>
+    <label class="off" aria-hidden="true">비워 두는 칸<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="wide send"><button class="button">보내기</button><p data-sent role="status"></p></div>
+    <p class="wide">이름이나 연락처 같은 개인 정보는 적지 말아 주세요. 고칠 문제는 내용만 간추려 <a data-issues href="#report" target="_blank" rel="noopener">공개 목록</a>에 올리며 처리 상태도 그곳에서 볼 수 있습니다.</p>
+  </form>
 </section>
 
 <footer>

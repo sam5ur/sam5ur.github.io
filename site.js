@@ -96,7 +96,60 @@ if (/^[\w-]{11}$/.test(R.youtube || "")) {
   const f = el("iframe"); f.src = `https://www.youtube-nocookie.com/embed/${R.youtube}`; f.title = "삼국지 V User Remake 트레일러"; f.allow = "fullscreen; picture-in-picture"; f.allowFullscreen = true; f.loading = "lazy";
   $("[data-video]").append(f); $("#trailer").hidden = false;
 }
-if (R.issues && files.length) { const p = $("[data-issues]"); p.hidden = false; $("a", p).href = R.issues; }
+if (R.report) {
+  const form = $("[data-report]"), list = $("[data-attached]"), said = $("[data-sent]"), send = $("button", form), MB = 1048576; let files = [], busy = false;
+  $("#report").hidden = $("[data-report-link]").hidden = false; $("[data-issues]").href = R.issues;
+  const say = (text, bad) => { said.textContent = text; said.classList.toggle("bad", !!bad); };
+  $(R.bundle ? "[data-loose]" : "[data-bundle]").remove();
+  const kind = () => $$("[data-for]", form).forEach(e => { e.hidden = e.dataset.for !== form.kind.value; $$("input,select,textarea", e).forEach(i => { i.disabled = e.hidden; }); });
+  const show = () => {
+    list.replaceChildren(...files.map(f => {
+      const li = el("li"), out = el("button", "빼기"); out.type = "button"; out.setAttribute("aria-label", `${f.name} 빼기`);
+      if (f.image) { const i = el("img"); i.src = f.image; i.alt = ""; li.append(i); }
+      out.onclick = () => { if (busy) return; if (f.image) URL.revokeObjectURL(f.image); files = files.filter(x => x !== f); show(); };
+      li.append(el("span", `${f.name}, ${f.blob.size < MB ? Math.ceil(f.blob.size / 1024) + "KB" : (f.blob.size / MB).toFixed(1) + "MB"}`), out); return li;
+    }));
+  };
+  const lighter = async file => {   // a picture over 4MB is saved again as WebP in the same size
+    const bitmap = await createImageBitmap(file), c = el("canvas"); c.width = bitmap.width; c.height = bitmap.height; c.getContext("2d").drawImage(bitmap, 0, 0);
+    const blob = await new Promise(done => c.toBlob(done, "image/webp", .92)); return blob && blob.type === "image/webp" && blob.size < file.size ? blob : file;
+  };
+  const add = async given => {
+    if (busy) return;
+    for (const file of given) {
+      let blob = file, name = file.name || "paste.png"; const image = /\.(png|jpe?g|webp)$/i.test(name);
+      if (!image && !/\.(s5|json|zip)$/i.test(name)) { say(`${name}: 그림(PNG, JPG, WebP), 저장 파일(S5, JSON), ZIP만 첨부할 수 있습니다.`, true); continue; }
+      if (image && file.size > 4 * MB) { try { blob = await lighter(file); if (blob !== file) name = name.replace(/\.\w+$/, ".webp"); } catch { } }
+      if (files.length >= 6) { say("첨부는 여섯 개까지 받습니다.", true); break; }
+      if (blob.size > (/\.zip$/i.test(name) ? 20 : 8) * MB || files.reduce((n, f) => n + f.blob.size, blob.size) > 20 * MB) { say(`${name}: 파일 하나는 8MB(ZIP은 20MB), 모두 합쳐 20MB까지 받습니다.`, true); continue; }
+      files.push({ name, blob, image: image && URL.createObjectURL(blob) }); say("");
+    }
+    show();
+  };
+  const base64 = blob => new Promise((done, fail) => { const r = new FileReader(); r.onload = () => done(r.result.split(",")[1] || ""); r.onerror = () => fail(r.error); r.readAsDataURL(blob); });
+  $$("[name=kind]", form).forEach(r => r.addEventListener("change", kind)); kind();
+  $("[data-files-in]").addEventListener("change", e => { const given = [...e.target.files]; e.target.value = ""; add(given); });
+  form.addEventListener("paste", e => { const given = [...(e.clipboardData?.files || [])]; if (given.length) { e.preventDefault(); add(given); } });
+  const drop = $("[data-drop]");
+  ["dragenter", "dragover"].forEach(t => form.addEventListener(t, e => { if ([...e.dataTransfer.types].includes("Files")) { e.preventDefault(); drop.classList.add("over"); } }));
+  form.addEventListener("dragleave", e => { if (!form.contains(e.relatedTarget)) drop.classList.remove("over"); });
+  form.addEventListener("drop", e => { if (!e.dataTransfer.files.length) return; e.preventDefault(); drop.classList.remove("over"); add([...e.dataTransfer.files]); });
+  const REASON = { size: "첨부가 너무 큽니다. 몇 개를 빼고 다시 보내 주세요.", type: "받을 수 없는 파일이 있습니다. 그림, 저장 파일, ZIP만 첨부해 주세요.", storage: "지금은 첨부를 받을 수 없습니다. 첨부를 빼고 글만 보내 주세요.", full: "오늘 받을 수 있는 신고가 모두 찼습니다. 내일 다시 보내 주세요.", busy: "신고가 몰리고 있습니다. 잠시 뒤 다시 보내 주세요." };
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); if (busy) return;
+    busy = send.disabled = true; say(files.length ? "보내는 중입니다. 파일이 크면 1분쯤 걸리니 이 페이지를 닫지 말아 주세요." : "보내는 중입니다. 이 페이지를 닫지 말아 주세요.");
+    try {
+      const report = Object.fromEntries(new FormData(form)); report.files = [];
+      for (const f of files) report.files.push({ name: f.name, data: await base64(f.blob) });
+      const answer = await (await fetch(R.report, { method: "POST", body: JSON.stringify(report), signal: AbortSignal.timeout(120000) })).json();   // a plain text body: the web app cannot answer a preflight
+      if (answer.ok) {
+        files.forEach(f => f.image && URL.revokeObjectURL(f.image)); files = []; show(); const was = form.kind.value; form.reset(); form.kind.value = was;
+        say(`보내 주셔서 고맙습니다. 접수 번호는 ${answer.number}번입니다.`);
+      } else say(REASON[answer.reason] || "보내지 못했습니다. 적으신 내용은 그대로 있으니 잠시 뒤 다시 보내 주세요.", true);
+    } catch { say("보내졌는지 확인하지 못했습니다. 적으신 내용은 그대로 있으니 인터넷 연결을 확인하고 다시 보내 주세요.", true); }
+    busy = send.disabled = false;
+  });
+}
 if ((R.notes || []).length) {
   const box = $("[data-notes]"); box.hidden = false;
   for (const n of R.notes) { const u = el("ul"); n.items.forEach(t => u.append(el("li", t))); box.append(el("strong", `${n.version}, ${n.date}`), u); }
