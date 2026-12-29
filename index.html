@@ -403,6 +403,7 @@
     <li><kbd>F7</kbd>휴양</li>
     <li><kbd>F8</kbd>저장</li>
     <li><kbd>F9</kbd>불러오기</li>
+    <li><kbd>F10</kbd>신고 파일</li>
     <li><kbd>F11</kbd>전체 화면</li>
     <li><kbd>F12</kbd>화면 저장</li>
     <li><kbd>Space</kbd>명령 패널</li>
@@ -422,10 +423,8 @@
     <label class="wide">내용<textarea name="what" rows="7" maxlength="4000" required placeholder="버그나 건의 내용을 적어 주세요."></textarea></label>
     <label class="wide">게임 버전<input name="version" maxlength="40" placeholder="타이틀 화면 오른쪽 아래에 있습니다."></label>
     <div class="wide drop" data-drop>
-      <label class="button line">스크린샷과 저장 파일 첨부<input type="file" data-files-in multiple accept=".png,.jpg,.jpeg,.webp,.s5,.json,.zip"></label>
-      <p>끌어 놓거나 <kbd>Ctrl</kbd> <kbd>V</kbd>로 붙여 넣을 수 있습니다. 최대 여섯 개, 20MB입니다.</p>
-      <p data-bundle hidden>게임에서 <kbd>F10</kbd>을 누르면 <code>bug-reports</code> 폴더에 zip 파일이 생깁니다. 그 파일을 첨부해 주세요.</p>
-      <p data-loose>게임에서 <kbd>F12</kbd>로 찍은 화면은 <code>userdata/screenshots</code>에 있습니다. 저장 파일은 <code>userdata/S5Remake</code>의 <code>SAVEDATA.S5</code>와 <code>SAVEDATA.S5.remake.json</code>입니다.</p>
+      <label class="button line">파일 첨부<input type="file" data-files-in multiple accept=".png,.jpg,.jpeg,.webp,.s5,.json,.zip"></label>
+      <p>게임에서 <kbd>F10</kbd>을 누르면 <code>bug-reports</code> 폴더에 zip 파일이 생깁니다. 그 파일 하나만 첨부해 주세요.</p>
       <ul data-attached></ul>
     </div>
     <label class="off" aria-hidden="true">비워 두는 칸<input name="website" tabindex="-1" autocomplete="off"></label>

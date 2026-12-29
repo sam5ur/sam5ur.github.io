@@ -100,7 +100,6 @@ if (R.report) {
   const form = $("[data-report]"), list = $("[data-attached]"), said = $("[data-sent]"), send = $("button", form), MB = 1048576; let files = [], busy = false;
   $("#report").hidden = $("[data-report-link]").hidden = false; $("[data-issues]").href = R.issues;
   const say = (text, bad) => { said.textContent = text; said.classList.toggle("bad", !!bad); };
-  $(R.bundle ? "[data-loose]" : "[data-bundle]").remove();
   const show = () => {
     list.replaceChildren(...files.map(f => {
       const li = el("li"), out = el("button", "빼기"); out.type = "button"; out.setAttribute("aria-label", `${f.name} 빼기`);
