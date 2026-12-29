@@ -1,7 +1,7 @@
 /* An old red silk: the dragon and the phoenix are the woven grounds of the game's own windows, dyed to the vermilion of the first edition's box. One plate stays at the left with the name, the download and the chapters; the rest of the window belongs to the game's screens, whose own blue is the only blue here. */
-@font-face { font-family: "UR Title"; src: url(font/title.woff2?v=11c5912c) format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "UR Body"; src: url(font/body-400.woff2?v=582563d5) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "UR Body"; src: url(font/body-600.woff2?v=24eb4cca) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "UR Title"; src: url(font/title.woff2?v=92e61bab) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "UR Body"; src: url(font/body-400.woff2?v=19a35761) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "UR Body"; src: url(font/body-600.woff2?v=f3a5bee2) format("woff2"); font-weight: 600; font-display: swap; }
 :root {
   --seal: #541309; --flame: #541309 url(img/silk-phoenix.avif?v=66320958) 0 0 / 288px; --deep: #350a04; --field: #862511; --line: #d49a7c; --hair: rgb(255 226 206 / .3);
   --text: #fff; --soft: #ffe2d0; --light: #fff; --light-soft: #ffe4d3;
@@ -103,7 +103,7 @@ figcaption h3 { margin-top: 12px; } figcaption p { max-width: 40em; color: var(-
 .stage-ground, .stage-light { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; } .stage-ground { opacity: .62; } .stage-light { z-index: -2; mix-blend-mode: screen; opacity: .85; }
 .stage::after { content: ""; position: absolute; inset: auto 0 0; height: 46%; z-index: -1; background: linear-gradient(0deg, #5a1204, transparent); }
 .stage-man { position: absolute; left: -2%; bottom: 0; z-index: -1; height: 96%; width: auto; max-width: none; transform-origin: 0 100%; }
-.stage-words { justify-self: end; display: grid; justify-items: end; gap: 6px; margin-bottom: 26px; text-shadow: 0 2px 10px #000; } .stage-words span { font: 800 clamp(20px, 2.4cqw, 34px)/1.2 var(--display); color: rgb(var(--tint)); } .stage-words img { width: clamp(220px, 40cqw, 600px); height: auto; aspect-ratio: 573 / 200; object-fit: contain; object-position: 100% 50%; }
+.stage-words { justify-self: end; display: grid; justify-items: end; gap: 6px; margin-bottom: 26px; text-shadow: 0 2px 10px #000; } .stage-words span { font: 800 clamp(25px, 3.5cqw, 48px)/1.2 var(--display); color: color-mix(in srgb, rgb(var(--tint)) 28%, #fff); text-shadow: 0 0 3px #000, 0 2px 4px #000, 0 0 16px #000, 0 0 30px rgb(var(--tint) / .7); } .stage-words img { width: clamp(220px, 40cqw, 600px); height: auto; aspect-ratio: 573 / 200; object-fit: contain; object-position: 100% 50%; }
 .stage-picks { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; } .stage-picks img { width: 100%; aspect-ratio: 4 / 5; border: 1px solid var(--line); } .stage-picks span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.3; }
 .stage-picks button[aria-pressed="true"] img { outline: 3px solid rgb(var(--tint)); }
 .strike .stage-light { animation: flash .9s ease-out; } .strike .stage-man { animation: rush .5s cubic-bezier(.1, .8, .2, 1); } .strike .stage-words img { animation: slam .35s cubic-bezier(.2, .9, .3, 1); }
@@ -122,7 +122,7 @@ figcaption h3 { margin-top: 12px; } figcaption p { max-width: 40em; color: var(-
 
 .faces { margin: 0 calc(var(--pad) * -1) 40px; background: var(--seal); color: #fff; } .faces img { width: 100%; } .faces img + img { border-top: 2px solid var(--field); } .faces figcaption { padding: 12px var(--pad); }
 
-.eras { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 14px; } .eras img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--line); } .eras b { display: block; margin-top: 8px; font: 800 20px/1.25 var(--display); } .eras h3 { color: var(--soft); font-size: 16px; font-weight: 400; } .tales { list-style: none; padding: 0; } .tales h3 { margin-top: 8px; color: inherit; font: 800 20px/1.25 var(--display); }
+.eras { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 14px; } .eras img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--line); } .eras b { display: block; margin-top: 8px; font: 800 20px/1.25 var(--display); } .eras h3 { color: var(--soft); font-size: 16px; font-weight: 400; } .soon { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 30px; padding: 0; list-style: none; } .soon li { padding: 11px 20px; border: 1px solid var(--line); background: var(--seal); font: 800 20px/1.3 var(--display); } .tales { list-style: none; padding: 0; } .tales h3 { margin-top: 8px; color: inherit; font: 800 20px/1.25 var(--display); }
 
 .scene { position: relative; display: grid; margin: 0 calc(var(--pad) * -1); border-block: 1px solid var(--line); } .scene + .scene { margin-top: 28px; }
 .scene img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; } .scene > div { position: absolute; left: var(--pad); bottom: -1px; width: min(430px, 44%); padding: 18px 24px 22px; background: var(--seal); color: #fff; } .scene.right > div { left: auto; right: var(--pad); } .scene h3 { font: 800 26px/1.3 var(--display); } .scene p { margin-top: 8px; color: var(--light-soft); font-size: 16px; }
