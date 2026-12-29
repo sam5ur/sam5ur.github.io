@@ -11,9 +11,9 @@ const once = (e, f, part = .45) => { const o = new IntersectionObserver(all => {
   const links = $$(".rail nav a"), row = $(".rail nav");
   const mark = new IntersectionObserver(all => all.forEach(x => {
     if (!x.isIntersecting) return;
-    links.forEach(a => { const on = a.hash === "#" + x.target.id; if (on) { a.setAttribute("aria-current", "true"); if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - 60, behavior: STILL ? "auto" : "smooth" }); } else a.removeAttribute("aria-current"); });
+    links.forEach(a => { const on = a.hash === "#" + (x.target.id === "features" ? "about" : x.target.id); if (on) { a.setAttribute("aria-current", "true"); if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - 60, behavior: STILL ? "auto" : "smooth" }); } else a.removeAttribute("aria-current"); });
   }), { rootMargin: "-40% 0px -55% 0px" });
-  $$("main > section[id], .cover").forEach(s => mark.observe(s));
+  $$("main > section[id], .home").forEach(s => mark.observe(s));
 }
 
 /* a click on a screen shows it as large as the window */
@@ -38,6 +38,15 @@ function drift(canvas, count, born, step) {
   return size;
 }
 const any = (a, b) => a + Math.random() * (b - a);
+
+/* sparks of the burning ships over the title */
+drift($("[data-embers]"), w => clamp(Math.round(w / 26), 16, 60),
+  (w, h, first) => ({ x: any(.3, 1.05) * w, y: first ? any(0, h) : h + 6, r: any(0, 6), k: any(.3, 1) }),
+  (g, p, dt, w, h) => {
+    p.y -= (26 + 60 * p.k) * dt; p.r += dt * 1.4; p.x += (-14 + 16 * Math.sin(p.r)) * dt;
+    g.globalAlpha = clamp(p.y / h, 0, .9) * (.55 + .35 * Math.sin(p.r * 3)); g.fillStyle = p.k > .65 ? "#ffd08a" : "#ff8a3c"; g.beginPath(); g.arc(p.x, p.y, .8 + 1.5 * p.k, 0, 7); g.fill();
+    return p.y > -8;
+  });
 
 /* the finishing move of the chosen officer; the pictures are ready before the stroke begins */
 {
@@ -84,8 +93,8 @@ const el = (tag, text, cls) => { const e = document.createElement(tag); if (text
 if (files.length) {
   $("[data-soon]").hidden = true; $("[data-ready]").hidden = false;
   $("[data-version]").textContent = [R.version, R.date].filter(Boolean).join(", ");
-  $("[data-state]").textContent = `${R.version}, ${size(files.reduce((n, f) => n + f.size, 0))}`;
-  if (files.length === 1) $("[data-get]").href = files[0].url;   // one file: the first screen's button starts it at once
+  $$("[data-state]").forEach(e => { e.textContent = `${R.version}, ${size(files.reduce((n, f) => n + f.size, 0))}`; });
+  if (files.length === 1) $$("[data-get]").forEach(a => { a.href = files[0].url; });   // one file: the first screen's button starts it at once
   for (const f of files) {
     const li = el("li"), a = el("a", "다운로드", "button"); a.href = f.url;
     li.append(el("strong", f.name), el("small", `${f.file}, ${size(f.size)}`), el("small", `SHA-256 ${f.sha256}`, "hash"), a); $("[data-files]").append(li);
@@ -98,7 +107,7 @@ if (/^[\w-]{11}$/.test(R.youtube || "")) {
 }
 if (R.report) {
   const form = $("[data-report]"), list = $("[data-attached]"), said = $("[data-sent]"), send = $("button", form), MB = 1048576; let files = [], busy = false;
-  $("#report").hidden = $("[data-report-link]").hidden = false; $("[data-issues]").href = R.issues;
+  $("#report").hidden = false; $$("[data-report-link]").forEach(a => { a.hidden = false; }); $("[data-issues]").href = R.issues;
   const say = (text, bad) => { said.textContent = text; said.classList.toggle("bad", !!bad); };
   const show = () => {
     list.replaceChildren(...files.map(f => {

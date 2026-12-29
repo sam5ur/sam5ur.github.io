@@ -28,10 +28,23 @@ code { font: 500 .92em/1.5 Consolas, monospace; padding: 1px 6px; border-radius:
 .button { display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 28px; border-radius: 4px; background: #fff; color: #9c2a00; font-size: 20px; font-weight: 600; text-decoration: none; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px #e0a080; transition: background .2s, box-shadow .2s; }
 .button:hover { background: #ffe9db; box-shadow: inset 0 0 0 3px #ffe9db, inset 0 0 0 4px var(--seal); }
 
+/* the title, laid out like the game's own: the painting over the whole window, the logo, a menu under it */
+.home { position: relative; display: grid; place-items: center; min-height: 100vh; min-height: 100svh; overflow: hidden; background: var(--deep); isolation: isolate; }
+.home picture, .home picture img, .home canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .home picture img { object-fit: cover; object-position: 50% 40%; } .home canvas { pointer-events: none; }
+.home::after { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 34em 60% at 50% 62%, rgb(38 8 3 / .72), rgb(38 8 3 / .36) 58%, transparent), linear-gradient(transparent 78%, var(--seal)); }
+.home-words { position: relative; z-index: 1; display: grid; justify-items: center; padding: 24px var(--pad) 40px; text-align: center; }
+.home h1 img { width: min(600px, 84vw, 62svh); } .home-lead { max-width: 24em; text-wrap: balance; margin: 14px 0 20px; font-size: clamp(17px, 1.35vw, 20px); font-weight: 600; line-height: 1.55; text-shadow: 0 1px 8px #240602, 0 0 2px #240602; }
+.home-menu { display: grid; width: min(330px, 82vw); } .home-menu .state { margin: 9px 0 10px; text-shadow: 0 1px 6px #240602; }
+.home-menu a:not(.button) { position: relative; padding: 9px 0; border-top: 1px solid var(--hair); font: 800 21px/1.4 var(--display); text-decoration: none; text-shadow: 0 1px 6px #240602; }
+.home-menu a:not(.button)::before, .home-menu a:not(.button)::after { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -4px; background: #ffd9a8; rotate: 45deg; opacity: 0; transition: opacity .2s; } .home-menu a::before { left: 44px; } .home-menu a::after { right: 44px; }
+.home-menu a:not(.button):is(:hover, :focus-visible) { background: rgb(84 19 9 / .6); } .home-menu a:not(.button):is(:hover, :focus-visible)::before, .home-menu a:not(.button):is(:hover, :focus-visible)::after { opacity: 1; }
+
+@media (max-aspect-ratio: 4/5) { .home-words { padding-top: 104px; } }   /* the rider's face stays above the logo */
+
 /* the plate */
-.rail { position: fixed; inset: 0 auto 0 0; z-index: 20; width: var(--rail); display: flex; flex-direction: column; padding: 22px 24px 18px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #e0a080 transparent; background: var(--flame); color: var(--light); }
-.rail h1 img { width: 100%; max-width: 250px; margin: 0 auto; }
-.lead { margin: 12px 0 18px; color: var(--light-soft); font-size: 16px; line-height: 1.6; }
+.book { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); }
+.rail { position: sticky; top: 0; z-index: 20; height: 100vh; height: 100svh; display: flex; flex-direction: column; padding: 22px 24px 18px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #e0a080 transparent; background: var(--flame); color: var(--light); }
+.rail-home { flex: none; margin-bottom: 18px; } .rail-home img { width: 100%; max-width: 250px; margin: 0 auto; } .rail .to-home { display: none; }
 .rail .button { flex: none; }
 .state { margin-top: 9px; text-align: center; font-size: 15px; }
 .rail nav { display: grid; margin: 20px -24px 0; border-top: 1px solid var(--hair); }
@@ -40,14 +53,22 @@ code { font: 500 .92em/1.5 Consolas, monospace; padding: 1px 6px; border-radius:
 .rail nav a:hover { background: rgb(255 255 255 / .12); } .rail nav a[aria-current] { background: var(--deep); box-shadow: inset 5px 0 0 #fff; }
 
 /* the game's side */
-main { margin-left: var(--rail); container-type: inline-size; }
+main { container-type: inline-size; }
 main > section { padding: clamp(48px, 5vw, 84px) var(--pad) 0; scroll-margin-top: 0; }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding-bottom: 20px; } .head h2 { flex: none; } .head p { flex: 1 1 20em; max-width: 44em; color: var(--soft); font-size: 18px; }
 .turn { margin: clamp(44px, 5vw, 72px) 0 16px; font: 800 clamp(23px, 2.1vw, 32px)/1.3 var(--display); }
 
 .film { position: relative; background: var(--deep); } .film video { width: 100%; aspect-ratio: 16 / 9; }
 .film button { position: absolute; right: 14px; bottom: 14px; min-height: 42px; padding: 0 16px; background: var(--seal); color: #fff; border: 1px solid #fff; border-radius: 4px; font-size: 15px; }
-.cover video { max-height: calc(100svh - 64px); object-fit: cover; object-position: 50% 0; }
+#about .cover { margin: clamp(26px, 3vw, 44px) calc(var(--pad) * -1) 0; } .cover video { max-height: calc(100svh - 64px); object-fit: cover; object-position: 50% 0; }
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 14px clamp(24px, 4vw, 64px); max-width: 76em; font-size: 18px; }
+
+/* the features: a folding screen of six leaves, each a door to its chapter */
+.folds { display: grid; grid-template-columns: repeat(6, 1fr); border: 10px solid var(--deep); outline: 1px solid var(--line); background: var(--deep); }
+.folds a { display: flex; flex-direction: column; border-left: 1px solid var(--line); overflow: hidden; text-decoration: none; } .folds a:first-child { border-left: 0; }
+.folds img { width: 100%; aspect-ratio: 480 / 1040; object-fit: cover; object-position: 50% 20%; transition: filter .25s; } .folds a:hover img { filter: brightness(1.14); }
+.folds span { flex: 1; padding: 14px 14px 18px; border-top: 1px solid var(--line); background: var(--seal); font-size: 16px; line-height: 1.55; } .folds a:hover span { background: #6d1b0e; } .folds b { display: block; margin-bottom: 6px; font: 800 clamp(20px, 2.1cqw, 27px)/1.3 var(--display); }
+.folds a:focus-visible { outline-offset: -4px; }
 .video { aspect-ratio: 16 / 9; } .video iframe { width: 100%; height: 100%; border: 0; }
 
 /* screens, laid like the open pages of a guide: a first one across the whole width, the others in two columns that never line up */
@@ -122,16 +143,18 @@ footer { margin-top: 60px; padding: 24px var(--pad) 32px; border-top: 1px solid 
 
 .zoom { width: min(1600px, 98vw, 168vh); max-width: none; padding: 0; border: 0; background: var(--seal); color: #fff; } .zoom::backdrop { background: rgb(44 20 11 / .9); } .zoom img { width: 100%; height: auto; max-height: calc(100svh - 110px); object-fit: contain; } .zoom p { padding: 10px 100px 12px 16px; min-height: 48px; font-size: 16px; } .zoom button { position: absolute; right: 8px; bottom: 5px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 4px; }
 
+@container (max-width: 860px) { .folds { grid-template-columns: repeat(3, 1fr); } .folds img { aspect-ratio: 3 / 4; } .folds a:nth-child(4) { border-left: 0; } .folds a:nth-child(n + 4) { border-top: 1px solid var(--line); } }
 @container (max-width: 760px) { .stage-picks { grid-template-columns: repeat(6, 1fr); } .stage { min-height: 700px; } .stage-man { height: 70%; bottom: 170px; } }
-@media (max-height: 800px) and (min-width: 1001px) { .rail { padding-top: 14px; } .rail h1 img { max-width: 190px; } .lead { margin: 6px 0 12px; font-size: 15px; } .rail .button { min-height: 50px; } .rail nav { margin-top: 12px; } .rail nav a { padding-block: 5px; font-size: 17px; } }
-/* narrow windows: the plate becomes the first page, and its chapters a row at the foot of the window */
+@media (max-height: 800px) and (min-width: 1001px) { .rail { padding-top: 14px; } .rail-home img { max-width: 190px; } .rail .button { min-height: 50px; } .rail nav { margin-top: 12px; } .rail nav a { padding-block: 5px; font-size: 17px; } }
+/* narrow windows: the title says what the plate says, so only its chapters stay, a row at the foot of the window */
 @media (max-width: 1000px) {
-  body { padding-bottom: 58px; } main { margin-left: 0; }
-  .rail { position: static; width: auto; padding: 18px var(--pad) 20px; overflow: visible; } .rail h1 img { max-width: 290px; } .lead { max-width: 30em; margin: 8px auto 16px; text-align: center; }
-  .rail nav { position: fixed; inset: auto 0 0; z-index: 20; display: flex; margin: 0; overflow-x: auto; background: var(--seal); color: #fff; scrollbar-width: none; } .rail nav a { flex: none; min-height: 58px; align-items: center; padding: 0 16px; border: 0; border-right: 1px solid var(--hair); font-size: 17px; } .rail nav small { display: none; } .rail nav a[aria-current] { box-shadow: inset 0 4px 0 #fff; }
+  body { padding-bottom: 58px; } .book { display: block; }
+  .rail { position: static; height: auto; padding: 0; overflow: visible; background: none; } .rail > :not(nav) { display: none; } .home-words { padding-bottom: 84px; }
+  .rail nav { position: fixed; inset: auto 0 0; z-index: 20; display: flex; margin: 0; overflow-x: auto; background: var(--seal); color: #fff; scrollbar-width: none; } .rail nav a { flex: none; min-height: 58px; align-items: center; padding: 0 16px; border: 0; border-right: 1px solid var(--hair); font-size: 17px; } .rail nav small { display: none; } .rail nav .to-home { display: flex; padding: 0 12px; } .to-home img { width: 38px; height: 38px; } .rail nav a[aria-current] { box-shadow: inset 0 4px 0 #fff; }
 }
 @media (max-width: 700px) {
   body { font-size: 16px; } .head p { font-size: 17px; }
+  .about { grid-template-columns: minmax(0, 1fr); } .folds { grid-template-columns: 1fr 1fr; border-width: 6px; } .folds a:nth-child(4) { border-left: 1px solid var(--line); } .folds a:nth-child(odd) { border-left: 0; } .folds a:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .pages, .aside, .get, .report { grid-template-columns: minmax(0, 1fr); } .pages figure, .pages figure:nth-child(odd):not(.first) { margin: 0 0 30px; } .pages .first { margin: 0 calc(var(--pad) * -1) 30px; } .pages.pair figure + figure { margin-top: 30px; }
   .years li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .years b { color: var(--soft); font-size: 18px; } .years li .year-words, .years li .year-pictures, .years .wide .year-words, .years .wide .year-pictures { grid-column: 1; grid-row: auto; margin-top: 0; } .years li .year-pictures { margin-top: 12px; } .years .wide .year-pictures { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
   .aside .film { order: 0; margin: 0 calc(var(--pad) * -1); border-width: 1px 0; }

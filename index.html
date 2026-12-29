@@ -23,12 +23,31 @@
 <body>
 <a class="skip" href="#main">본문으로</a>
 
-<header class="rail" id="top">
-  <h1><img src="img/logo.webp" width="760" height="385" alt="삼국지 V User Remake"></h1>
-  <p class="lead">삼국지5의 규칙을 옮기고 화면과 조작을 새로 만든 유저 리메이크입니다.</p>
+<section class="home" id="home">
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/title-tall.avif" width="900" height="1620"><img src="img/title.avif" width="2560" height="1440" alt="" fetchpriority="high"></picture>
+  <canvas data-embers aria-hidden="true"></canvas>
+  <div class="home-words">
+    <h1><img src="img/logo.webp" width="760" height="385" alt="삼국지 V User Remake"></h1>
+    <p class="home-lead">삼국지5의 규칙을 옮기고 화면과 조작을 새로 만든 유저 리메이크입니다.</p>
+    <nav class="home-menu" aria-label="시작 메뉴">
+      <a class="button" href="#download" data-get>다운로드</a>
+      <p class="state" data-state>첫 공개판을 준비하고 있습니다.</p>
+      <a href="#about">프로젝트 소개</a>
+      <a href="#features">게임 특징</a>
+      <a href="#all">전체 기능</a>
+      <a href="#report" data-report-link hidden>신고와 건의</a>
+    </nav>
+  </div>
+</section>
+
+<div class="book">
+<header class="rail">
+  <a class="rail-home" href="#home"><img src="img/logo.webp" width="760" height="385" alt="삼국지 V User Remake, 처음 화면으로"></a>
   <a class="button" href="#download" data-get>다운로드</a>
   <p class="state" data-state>첫 공개판을 준비하고 있습니다.</p>
   <nav aria-label="차례">
+    <a class="to-home" href="#home" aria-label="처음 화면으로"><img src="img/icon.png" width="96" height="96" alt=""></a>
+    <a href="#about">소개<small>게임 특징</small></a>
     <a href="#war">전장<small>진형 24종</small></a>
     <a href="#duel">일기토<small>필살기</small></a>
     <a href="#realm">천하 경영<small>고유 기술 21가지</small></a>
@@ -46,10 +65,29 @@
 
 <main id="main">
 
+<section id="about">
+  <header class="head"><h2>프로젝트 소개</h2></header>
+  <div class="about">
+    <p>삼국지 V User Remake는 코에이의 삼국지5를 다시 만든 유저 리메이크입니다. 내정과 전투의 규칙은 삼국지5를 따릅니다. 지도와 전장, 장수의 얼굴을 고해상도로 새로 그렸고 화면과 조작도 새로 만들었습니다.</p>
+    <p>진형과 특기를 늘리고 관직과 평의, 혼인과 육아, 역사 사건과 세력별 결말을 더했습니다. 새 장수와 보물을 등록하고 게임의 규칙도 고를 수 있습니다.</p>
+  </div>
 <figure class="film cover">
   <video data-film="img/reel.mp4" poster="img/reel.avif" width="1280" height="720" muted loop playsinline preload="none" aria-label="일기토의 필살기와 전장의 계략이 이어지는 게임 화면"></video>
   <button type="button" data-pause aria-pressed="false">멈춤</button>
 </figure>
+</section>
+
+<section id="features">
+  <header class="head"><h2>게임 특징</h2></header>
+  <div class="folds">
+    <a href="#war"><img src="img/panel-war.avif" width="480" height="1040" alt="" loading="lazy" decoding="async"><span><b>전장</b>진형 24종으로 진을 치고 계략으로 적을 무너뜨립니다.</span></a>
+    <a href="#duel"><img src="img/panel-duel.avif" width="480" height="1040" alt="" loading="lazy" decoding="async"><span><b>일기토</b>말을 타고 맞붙어 장수마다 다른 필살기를 씁니다.</span></a>
+    <a href="#realm"><img src="img/panel-realm.avif" width="480" height="1040" alt="" loading="lazy" decoding="async"><span><b>천하 경영</b>도시를 키우고 세력마다 다른 고유 기술을 얻습니다.</span></a>
+    <a href="#court"><img src="img/panel-court.avif" width="480" height="1040" alt="" loading="lazy" decoding="async"><span><b>조정과 신하</b>천자에게 관직을 받고 신하들과 한 해의 목표를 정합니다.</span></a>
+    <a href="#family"><img src="img/panel-family.avif" width="480" height="1040" alt="" loading="lazy" decoding="async"><span><b>인연과 육아</b>혼인해서 아이를 낳고 장수로 키웁니다.</span></a>
+    <a href="#era"><img src="img/panel-era.avif" width="480" height="1040" alt="" loading="lazy" decoding="async"><span><b>시나리오</b>시나리오 17개와 역사 사건, 세력마다 다른 결말이 있습니다.</span></a>
+  </div>
+</section>
 
 <section id="trailer" hidden>
   <header class="head"><h2>트레일러</h2></header>
@@ -437,6 +475,7 @@
   <p>판매하지 않는 비공식 팬 제작물입니다. 삼국지5의 권리는 코에이테크모에 있습니다.</p>
 </footer>
 </main>
+</div>
 
 <dialog class="zoom" data-dialog aria-label="크게 본 게임 화면"><img alt="" width="1600" height="900"><p></p><button type="button">닫기</button></dialog>
 <script src="release.js" defer></script>
