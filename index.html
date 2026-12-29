@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>삼국지 V User Remake</title>
 <meta name="description" content="삼국지5의 규칙을 옮기고 화면과 조작을 새로 만든 윈도우용 리메이크입니다.">
-<meta name="theme-color" content="#070c1c">
+<meta name="theme-color" content="#541309">
 <meta property="og:type" content="website">
 <meta property="og:title" content="삼국지 V User Remake">
 <meta property="og:description" content="삼국지5의 규칙을 옮기고 화면과 조작을 새로 만든 윈도우용 리메이크입니다.">
@@ -17,68 +17,82 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://sam5ur.github.io/">
 <link rel="icon" href="img/icon.png">
-<link rel="preload" as="image" href="img/fig-1.webp">
-<link rel="preload" as="image" href="img/fig-2.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="font/body-400.woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
 
-<header class="bar" data-bar>
-  <a class="bar-name" href="#top">삼국지 V <span>User Remake</span></a>
-  <button class="bar-menu" type="button" aria-expanded="false" aria-controls="menu">차례</button>
-  <nav id="menu" aria-label="페이지 안내">
-    <a href="#duel">일기토</a>
-    <a href="#battle">전장</a>
-    <a href="#graphics">그래픽</a>
-    <a href="#season">계절</a>
-    <a href="#era">시나리오</a>
-    <a href="#faces">장수</a>
-    <a href="#bond">인연</a>
-    <a href="#download">내려받기</a>
-    <a href="#install">설치</a>
+<header class="rail" id="top">
+  <h1><img src="img/logo.webp" width="760" height="385" alt="삼국지 V User Remake"></h1>
+  <p class="lead">삼국지5의 규칙을 옮기고 화면과 조작을 새로 만든 윈도우용 리메이크입니다.</p>
+  <a class="button" href="#download" data-get>다운로드</a>
+  <p class="state" data-state>첫 공개판을 준비하고 있습니다.</p>
+  <nav aria-label="차례">
+    <a href="#war">전장<small>진형 24종</small></a>
+    <a href="#duel">일기토<small>필살기</small></a>
+    <a href="#realm">천하 경영<small>고유 기술 21가지</small></a>
+    <a href="#people">장수<small>1,088명</small></a>
+    <a href="#era">시나리오<small>17개</small></a>
+    <a href="#frontier">변방과 통일<small>부족, 결말</small></a>
+    <a href="#make">편집과 설정<small>새 장수, 보물</small></a>
+    <a href="#start">실행과 단축키<small>Windows 10, 11</small></a>
   </nav>
 </header>
 
 <main id="main">
 
-<section class="hero" id="top" data-hero>
-  <picture class="hero-back">
-    <source media="(max-width: 760px)" srcset="img/title-small.webp">
-    <img src="img/title.webp" width="2400" height="1350" alt="">
-  </picture>
-  <img class="hero-fire" src="img/light-fire.webp" width="1344" height="756" alt="">
-  <canvas data-embers aria-hidden="true"></canvas>
-  <img class="hero-man left" src="img/fig-1.webp" width="900" height="840" alt="언월도를 든 관우">
-  <img class="hero-man right" src="img/fig-2.webp" width="900" height="840" alt="방천화극을 치켜든 여포">
-  <div class="hero-copy">
-    <h1><img src="img/logo.webp" width="1000" height="506" alt="삼국지 V User Remake"></h1>
-    <div class="hero-foot">
-      <p>삼국지5의 규칙을 옮기고 <br>화면과 조작을 새로 만든 윈도우용 리메이크입니다.</p>
-      <a class="button" href="#download" data-release hidden>내려받기</a>
-      <p class="fine" data-state>공개를 준비하고 있습니다. Windows 10, 11 (64비트)</p>
-    </div>
-  </div>
-</section>
+<figure class="film cover">
+  <video data-film="img/reel.mp4" poster="img/reel.avif" width="1280" height="720" muted loop playsinline preload="none" aria-label="일기토의 필살기와 전장의 계략이 이어지는 게임 화면"></video>
+  <button type="button" data-pause aria-pressed="false">멈춤</button>
+</figure>
 
-<section class="trailer" id="trailer" hidden>
-  <h2>트레일러</h2>
+<section id="trailer" hidden>
+  <header class="head"><h2>트레일러</h2><p>게임의 흐름을 영상으로 담았습니다.</p></header>
   <div class="video" data-video></div>
 </section>
 
-<section class="duel" id="duel">
+<section id="war">
+  <header class="head"><h2>전장</h2><p>도시를 공격하면 전장이 열립니다. 서른 날 안에 모든 성을 한꺼번에 차지하거나 적을 모두 물리치면 이깁니다.</p></header>
+  <div class="pages">
+    <figure class="first">
+      <button type="button" data-zoom aria-label="진형 화면 크게 보기"><img src="img/war-field.avif" srcset="img/war-field-s.avif 800w, img/war-field.avif 1600w" sizes="(max-width: 1000px) 100vw, 80vw" width="1600" height="900" alt="진형 모양으로 마주 선 두 군대" loading="lazy" decoding="async"></button>
+      <figcaption><h3>진형</h3><p>부대는 진형 모양 그대로 전장에 섭니다. 휠을 굴려 한 부대 앞에서 전장 전체까지 볼 수 있습니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="출진 준비 화면 크게 보기"><img src="img/war-march.avif" srcset="img/war-march-s.avif 800w, img/war-march.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="군사의 조언과 양쪽 병력이 보이는 출진 확인 창" loading="lazy" decoding="async"></button>
+      <figcaption><h3>출진 준비</h3><p>장수를 15명까지 고르고 가져갈 군량을 정합니다. 군사가 양쪽 병력을 견주어 승산을 알려 줍니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="계략 화면 크게 보기"><img src="img/war-fire.avif" srcset="img/war-fire-s.avif 800w, img/war-fire.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="대방화로 불길에 휩싸인 전장" loading="lazy" decoding="async"></button>
+      <figcaption><h3>계략</h3><p>불과 물, 낙석, 번개로 적을 공격합니다. 불은 바람과 지형을 따라 번지고 피해는 전장에 바로 숫자로 나타납니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="고유 특성 화면 크게 보기"><img src="img/war-cutin.avif" srcset="img/war-cutin-s.avif 800w, img/war-cutin.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="관우의 고유 특성이 발동한 순간" loading="lazy" decoding="async"></button>
+      <figcaption><h3>고유 특성</h3><p>이름난 장수는 저마다 다른 특성이 있습니다. 발동하면 장수의 그림과 이름이 화면을 가로지릅니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="총대장과 참군 화면 크게 보기"><img src="img/war-command.avif" srcset="img/war-command-s.avif 800w, img/war-command.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="총대장의 범위가 밝게 표시된 전장" loading="lazy" decoding="async"></button>
+      <figcaption><h3>총대장과 참군</h3><p>뛰어난 총대장은 둘레의 아군을 강하게 합니다. 곁에서 돕는 참군에게는 전용 특기 26가지가 있습니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="위임 전투 화면 크게 보기"><img src="img/war-delegate.avif" srcset="img/war-delegate-s.avif 800w, img/war-delegate.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="양쪽 부대의 병력 막대가 보이는 공방전 창" loading="lazy" decoding="async"></button>
+      <figcaption><h3>위임 전투</h3><p>전투를 장수들에게 맡길 수도 있습니다. 날마다 줄어드는 병력을 지켜보거나 결과만 볼 수 있습니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="포로 화면 크게 보기"><img src="img/war-prisoner.avif" srcset="img/war-prisoner-s.avif 800w, img/war-prisoner.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="사로잡은 장수의 처분을 고르는 창" loading="lazy" decoding="async"></button>
+      <figcaption><h3>포로</h3><p>사로잡은 장수는 등용하거나 가두거나 풀어 줍니다. 참수하면 그 형제와 배우자가 원한을 품습니다.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="duel">
+  <header class="head"><h2>일기토</h2><p>말을 달려 부딪치고 필살기로 승부를 냅니다. 장수를 고르면 그 장수의 필살기가 나옵니다.</p></header>
   <div class="stage" data-stage>
-    <img class="stage-ground" src="img/arena.webp" width="1344" height="756" alt="" loading="lazy">
-    <img class="stage-light" data-light src="img/light-1.webp" width="1344" height="756" alt="" loading="lazy">
-    <img class="stage-man" data-man src="img/fig-1.webp" width="900" height="840" alt="관우" loading="lazy">
-    <div class="stage-title">
-      <h2>일기토</h2>
-      <p>장수를 고르면 그 장수의 필살기를 볼 수 있습니다.</p>
-    </div>
-    <p class="stage-words" data-words aria-live="polite"><span data-house>관가 절대 비법</span><img data-name src="img/name-1.webp" width="573" height="200" alt="풍뇌멸패" loading="lazy"></p>
+    <img class="stage-ground" src="img/arena.avif" width="1344" height="756" alt="" loading="lazy" decoding="async">
+    <img class="stage-light" data-light src="img/light-1.avif" width="1344" height="756" alt="" loading="lazy" decoding="async">
+    <img class="stage-man" data-man src="img/fig-1.webp" width="900" height="840" alt="관우" loading="lazy" decoding="async">
+    <p class="stage-words" data-words aria-live="polite"><span data-house>관가 절대 비법</span><img data-name src="img/name-1.webp" width="573" height="200" alt="풍뇌멸패" loading="lazy" decoding="async"></p>
     <div class="stage-picks" role="group" aria-label="장수">
       <button type="button" data-strike="1" data-by="관가 절대 비법" data-move="풍뇌멸패" data-tint="70 235 106" aria-pressed="true"><img src="img/pick-1.webp" width="160" height="200" alt="" loading="lazy"><span>관우</span></button>
       <button type="button" data-strike="2" data-by="여가 비법" data-move="방천섬" data-tint="235 35 59" aria-pressed="false"><img src="img/pick-2.webp" width="160" height="200" alt="" loading="lazy"><span>여포</span></button>
@@ -94,252 +108,227 @@
       <button type="button" data-strike="21" data-by="태사가 비법" data-move="신정쌍극" data-tint="170 205 255" aria-pressed="false"><img src="img/pick-21.webp" width="160" height="200" alt="" loading="lazy"><span>태사자</span></button>
     </div>
   </div>
-  <figure class="film">
-    <video data-film="img/duel.mp4" poster="img/poster-duel.webp" width="1600" height="900" muted loop playsinline preload="none" aria-label="관우와 여포가 겨루고 풍뇌멸패로 끝나는 일기토 화면"></video>
-    <figcaption>
-      <p><strong>게임 화면</strong> 관우와 여포의 연습시합입니다.</p>
+  <div class="aside">
+    <figure class="film">
+      <video data-film="img/duel.mp4" poster="img/duel.avif" width="1280" height="720" muted loop playsinline preload="none" aria-label="관우와 여포가 겨루는 일기토 화면"></video>
       <button type="button" data-pause aria-pressed="false">멈춤</button>
-    </figcaption>
-  </figure>
-  <ul class="modes">
-    <li><img src="img/mode-practice.webp" width="960" height="540" alt="여포와 관우의 대진 화면" loading="lazy"><h3>연습시합</h3><p>두 장수를 골라 바로 겨룹니다. 속도는 1배에서 4배까지 고를 수 있습니다.</p></li>
-    <li><img src="img/mode-tournament.webp" width="960" height="540" alt="여포가 우승한 대진표" loading="lazy"><h3>토너먼트</h3><p>대진표를 따라 싸워 우승자를 가립니다.</p></li>
-    <li><img src="img/mode-gauntlet.webp" width="960" height="540" alt="다섯 명씩 두 편으로 나뉜 화면" loading="lazy"><h3>승자진출전</h3><p>이긴 장수가 남아 다음 상대와 겨룹니다.</p></li>
+    </figure>
+    <div>
+      <h3>싸움 중의 일기토</h3>
+      <p>전투 중에 적장에게 일기토를 신청할 수 있습니다. 승패는 두 부대의 싸움으로 이어집니다. 성격과 상황에 따라 주고받는 말도 달라집니다.</p>
+      <h3>4월 무술대회</h3>
+      <p>네 세력의 무장 여덟 명이 대진표에 올라 겨룹니다.</p>
+    </div>
+  </div>
+  <ul class="strip" tabindex="0" aria-label="일기토 모드">
+    <li><img src="img/duel-practice.avif" width="800" height="450" alt="두 장수의 대진 화면" loading="lazy" decoding="async"><h3>연습시합</h3><p>두 장수를 골라 바로 겨룹니다. 속도는 1배에서 4배까지 고를 수 있습니다.</p></li>
+    <li><img src="img/duel-tournament.avif" width="800" height="450" alt="여포가 우승한 대진표" loading="lazy" decoding="async"><h3>토너먼트</h3><p>대진표를 따라 싸워 우승자를 가립니다.</p></li>
+    <li><img src="img/duel-gauntlet.avif" width="800" height="450" alt="다섯 명씩 두 편으로 나뉜 화면" loading="lazy" decoding="async"><h3>승자진출전</h3><p>이긴 장수가 남아 다음 상대와 겨룹니다.</p></li>
   </ul>
 </section>
 
-<section class="battle" id="battle" data-paint>
-  <div class="pin">
-    <h2>전장</h2>
-    <article data-step>
-      <img src="img/battle-near.webp" width="2048" height="1152" alt="진형 모양대로 선 두 군대" loading="lazy">
-      <div><h3>전장 확대와 축소</h3><p>휠을 굴려 부대 가까이에서 전장 전체까지 볼 수 있습니다. 병사 수와 장수 얼굴은 늘 보입니다.</p></div>
-    </article>
-    <article data-step>
-      <img src="img/battle-fire.webp" width="2100" height="1181" alt="대방화로 불길에 휩싸인 전장" loading="lazy">
-      <div><h3>계략</h3><p>불과 물, 낙석, 번개로 적 부대를 공격합니다. 피해는 전장에 바로 숫자로 나타납니다.</p></div>
-    </article>
-    <article data-step>
-      <img src="img/battle-cutin.webp" width="2100" height="1181" alt="관우의 전룡이 발동한 전장" loading="lazy">
-      <div><h3>고유 특성</h3><p>발동하는 순간 장수 그림과 특성 이름이 나타납니다.</p></div>
-    </article>
-    <article class="window" data-step>
-      <img src="img/battle-formations.webp" width="1600" height="900" alt="진형과 기술을 보는 창" loading="lazy">
-      <div><h3>진형 24종</h3><p>진형마다 여섯 능력값과 완성 기능이 있습니다. 강족, 선비, 남만, 산월의 부족 진형 4종도 들어 있습니다.</p></div>
-    </article>
+<section id="realm">
+  <header class="head"><h2>천하 경영</h2><p>도시를 키우고 사람을 모으고 이웃 군주를 상대합니다.</p></header>
+  <div class="pages">
+    <figure class="first">
+      <button type="button" data-zoom aria-label="군주의 명령 화면 크게 보기"><img src="img/realm-command.avif" srcset="img/realm-command-s.avif 800w, img/realm-command.avif 1600w" sizes="(max-width: 1000px) 100vw, 80vw" width="1600" height="900" alt="중원 지도와 군주의 명령 패널" loading="lazy" decoding="async"></button>
+      <figcaption><h3>군주의 명령</h3><p>외교, 계략, 특수, 군사, 인사, 내정의 명령으로 도시를 다스립니다. 명령서는 달마다 정해진 수만큼 받습니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="진형 기술 화면 크게 보기"><img src="img/realm-tech.avif" srcset="img/realm-tech-s.avif 800w, img/realm-tech.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="진형 스무 가지의 연구 상태가 보이는 기술 창" loading="lazy" decoding="async"></button>
+      <figcaption><h3>진형 기술</h3><p>진형마다 기술을 연구해 완성합니다. 완성한 진형은 능력치가 오르고 새 기능을 얻습니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="고유 기술 화면 크게 보기"><img src="img/realm-unique.avif" srcset="img/realm-unique-s.avif 800w, img/realm-unique.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="손권 세력의 고유 기술 대도독이 나타난 장면" loading="lazy" decoding="async"></button>
+      <figcaption><h3>고유 기술</h3><p>세력에 따라 다른 기술 21가지가 있습니다. 얻는 달에 그림과 유래가 나옵니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="교육 화면 크게 보기"><img src="img/realm-lesson.avif" srcset="img/realm-lesson-s.avif 800w, img/realm-lesson.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="관우가 관평에게 창술을 가르치는 장면" loading="lazy" decoding="async"></button>
+      <figcaption><h3>교육</h3><p>스승과 제자를 정해 창술, 병법, 정무 등 10가지를 가르칩니다. 능력이 오르고 새 진형을 익히기도 합니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="외교 화면 크게 보기"><img src="img/realm-envoy.avif" srcset="img/realm-envoy-s.avif 800w, img/realm-envoy.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="상대 군주의 궁에서 사자가 말하는 장면" loading="lazy" decoding="async"></button>
+      <figcaption><h3>외교</h3><p>동맹, 공동 출병, 진상, 협박, 포로 교환 등 아홉 가지 명령이 있습니다. 사자가 상대 군주 앞에서 직접 말합니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="견제 연합 화면 크게 보기"><img src="img/realm-league.avif" srcset="img/realm-league-s.avif 800w, img/realm-league.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="조조를 견제하는 연합의 알림" loading="lazy" decoding="async"></button>
+      <figcaption><h3>견제 연합</h3><p>한 세력이 지나치게 커지면 이웃한 군주들이 연합을 맺습니다. 연합에 든 세력끼리는 서로 공격하지 못합니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="정월 평의 화면 크게 보기"><img src="img/realm-court.avif" srcset="img/realm-court-s.avif 800w, img/realm-court.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="신하들이 늘어선 유비군의 평의" loading="lazy" decoding="async"></button>
+      <figcaption><h3>정월 평의</h3><p>해마다 정월에 신하들의 의견을 듣고 한 해의 목표를 정합니다. 이루면 명성이 오르고 못 이루면 떨어집니다.</p></figcaption>
+    </figure>
+  </div>
+  <figure class="seasons" id="season">
+    <div><img src="img/season-spring.avif" width="640" height="1440" alt="봄 지도" loading="lazy" decoding="async"><b>봄</b></div>
+    <div><img src="img/season-summer.avif" width="640" height="1440" alt="여름 지도" loading="lazy" decoding="async"><b>여름</b></div>
+    <div><img src="img/season-autumn.avif" width="640" height="1440" alt="가을 지도" loading="lazy" decoding="async"><b>가을</b></div>
+    <div><img src="img/season-winter.avif" width="640" height="1440" alt="겨울 지도" loading="lazy" decoding="async"><b>겨울</b></div>
+    <canvas data-weather aria-hidden="true"></canvas>
+    <figcaption>달이 바뀌면 지도의 색과 날씨도 바뀝니다. 한 지도의 네 계절을 이어 놓은 모습입니다.</figcaption>
+  </figure>
+</section>
+
+<section id="people">
+  <header class="head"><h2>장수</h2><p>1,088명이 등장합니다. 얼굴은 리마스터와 3DS 두 벌이며 게임 중에 단축키로 바꿀 수 있습니다.</p></header>
+  <figure class="faces">
+    <img src="img/wall-1.avif" width="3072" height="320" alt="리마스터 얼굴 열두 명" loading="lazy" decoding="async">
+    <img src="img/wall-2.avif" width="3072" height="320" alt="같은 열두 명의 3DS 얼굴" loading="lazy" decoding="async">
+    <figcaption>윗줄은 리마스터 얼굴, 아랫줄은 같은 장수들의 3DS 얼굴입니다.</figcaption>
+  </figure>
+  <div class="pages">
+    <figure class="first">
+      <button type="button" data-zoom aria-label="장수 창 화면 크게 보기"><img src="img/man-window.avif" srcset="img/man-window-s.avif 800w, img/man-window.avif 1600w" sizes="(max-width: 1000px) 100vw, 80vw" width="1600" height="900" alt="관우의 장수 창" loading="lazy" decoding="async"></button>
+      <figcaption><h3>장수 창</h3><p>능력과 숙련, 보물, 특기, 진형, 지형 적성을 한 창에서 봅니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="특기 114가지 화면 크게 보기"><img src="img/man-skill.avif" srcset="img/man-skill-s.avif 800w, img/man-skill.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="특기의 설명이 뜬 장수 창" loading="lazy" decoding="async"></button>
+      <figcaption><h3>특기 114가지</h3><p>한 장수가 특기를 아홉 가지까지 가집니다. 경험을 쌓으면 하나씩 열립니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="보물 화면 크게 보기"><img src="img/man-treasure.avif" srcset="img/man-treasure-s.avif 800w, img/man-treasure.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="청룡언월도의 상세 창" loading="lazy" decoding="async"></button>
+      <figcaption><h3>보물</h3><p>무기와 명마, 서적, 그 밖의 보물을 지닙니다. 보물마다 그림과 유래가 있습니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="열전 812편 화면 크게 보기"><img src="img/man-story.avif" srcset="img/man-story-s.avif 800w, img/man-story.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="관우의 열전" loading="lazy" decoding="async"></button>
+      <figcaption><h3>열전 812편</h3><p>장수의 생애와 일화를 새로 썼습니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="혈연 화면 크게 보기"><img src="img/man-kin.avif" srcset="img/man-kin-s.avif 800w, img/man-kin.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="유비의 혈연 창" loading="lazy" decoding="async"></button>
+      <figcaption><h3>혈연</h3><p>부모와 형제, 배우자, 자녀, 의형제를 얼굴로 보여 줍니다.</p></figcaption>
+    </figure>
+  </div>
+  <h3 class="turn">싸움터 밖의 인연</h3>
+  <ul class="strip" tabindex="0" aria-label="인연">
+    <li><img src="img/bond-oath.avif" width="800" height="450" alt="두 장수가 잔을 맞대는 결의 장면" loading="lazy" decoding="async"><h3>의형제</h3><p>뜻이 맞는 두 장수가 결의합니다. 함께 출진하면 사기가 오릅니다.</p></li>
+    <li><img src="img/bond-wedding.avif" width="800" height="450" alt="신랑과 신부의 혼례 장면" loading="lazy" decoding="async"><h3>혼인</h3><p>군주의 명령으로 두 장수가 혼인합니다. 재야에 있는 배우자를 직접 찾아가면 반드시 불러올 수 있습니다.</p></li>
+    <li><img src="img/bond-birth.avif" width="800" height="450" alt="아이의 탄생을 기뻐하는 장면" loading="lazy" decoding="async"><h3>자녀</h3><p>아이가 태어나면 이름을 짓고 스승을 붙여 가르칩니다.</p></li>
+    <li><img src="img/bond-grown.avif" width="800" height="450" alt="성년이 된 아이가 인사하는 장면" loading="lazy" decoding="async"><h3>성년</h3><p>자란 아이는 배운 재능을 지니고 장수로 등장합니다.</p></li>
+  </ul>
+</section>
+
+<section id="era">
+  <header class="head"><h2>시나리오</h2><p>183년 황건적의 난부터 234년 오장원에 지는 별까지 이어집니다. 가상 시나리오도 세 편 있습니다.</p></header>
+  <ol class="eras">
+    <li><img src="img/era-183.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>183년</b><h3>황건적의 난</h3></li>
+    <li><img src="img/era-184.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>184년</b><h3>방랑의 현성</h3></li>
+    <li><img src="img/era-187.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>187년</b><h3>황건적과 남한</h3></li>
+    <li><img src="img/era-189.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>189년</b><h3>낙양 불타오르다</h3></li>
+    <li><img src="img/era-196.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>196년</b><h3>조조의 대두</h3></li>
+    <li><img src="img/era-197.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>197년</b><h3>여포 토벌전</h3></li>
+    <li><img src="img/era-199.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>199년</b><h3>관도 대전</h3></li>
+    <li><img src="img/era-200.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>200년</b><h3>패왕 원소</h3></li>
+    <li><img src="img/era-201.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>201년</b><h3>하북의 폭풍</h3></li>
+    <li><img src="img/era-208.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>208년</b><h3>와룡 출현</h3></li>
+    <li><img src="img/era-213.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>213년</b><h3>유비의 입촉</h3></li>
+    <li><img src="img/era-219.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>219년</b><h3>삼국정립</h3></li>
+    <li><img src="img/era-223.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>223년</b><h3>오로침공전</h3></li>
+    <li><img src="img/era-234.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>234년</b><h3>오장원에 지는 별</h3></li>
+    <li><img src="img/era-heroes.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>가상</b><h3>영웅집결</h3></li>
+    <li><img src="img/era-nobunaga.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>가상</b><h3>노부나가 환생</h3></li>
+    <li><img src="img/era-seven.avif" width="480" height="320" alt="" loading="lazy" decoding="async"><b>가상</b><h3>전국 칠웅</h3></li>
+  </ol>
+  <h3 class="turn">때와 사람이 맞으면 일어나는 사건</h3>
+  <ul class="strip" tabindex="0" aria-label="역사 사건">
+    <li><img src="img/event-oath.avif" width="800" height="450" alt="복숭아꽃 아래 잔을 든 세 사람" loading="lazy" decoding="async"><h3>도원결의</h3><p>유비와 관우, 장비가 복숭아 동산에서 형제가 됩니다.</p></li>
+    <li><img src="img/event-plum.avif" width="800" height="450" alt="천둥 아래 마주 앉은 조조와 유비" loading="lazy" decoding="async"><h3>영웅 문답</h3><p>조조가 매화나무 아래에서 유비에게 천하의 영웅을 묻습니다.</p></li>
+    <li><img src="img/event-wind.avif" width="800" height="450" alt="단에 올라 동남풍을 부르는 제갈량" loading="lazy" decoding="async"><h3>적벽대전</h3><p>제갈량이 동남풍을 부르고 황개의 화선이 강을 건넙니다.</p></li>
+    <li><img src="img/event-guojia.avif" width="800" height="450" alt="병상의 곽가" loading="lazy" decoding="async"><h3>곽가의 임종</h3><p>젊은 군사가 조조에게 마지막 계책을 남깁니다.</p></li>
+  </ul>
+</section>
+
+<section id="frontier">
+  <header class="head"><h2>변방과 통일</h2><p>지도의 네 끝에 사는 부족과 통일 뒤에 맞는 결말입니다.</p></header>
+  <div class="scene">
+    <img src="img/tribe.avif" srcset="img/tribe-s.avif 1100w, img/tribe.avif 2200w" sizes="(max-width: 1000px) 100vw, 80vw" width="2200" height="1238" alt="무릎을 꿇은 부족의 장수들" loading="lazy" decoding="async">
+    <div><h3>변방의 부족</h3><p>강족과 선비, 남만, 산월은 계절이 바뀔 때 도시로 쳐들어옵니다. 진상을 보내면 다른 세력을 대신 공격해 주기도 합니다. 거점을 토벌하면 부족의 장군이 귀순하고 부족만의 진형을 배웁니다.</p></div>
+  </div>
+  <div class="scene right">
+    <img src="img/ending.avif" srcset="img/ending-s.avif 1100w, img/ending.avif 2200w" sizes="(max-width: 1000px) 100vw, 80vw" width="2200" height="1238" alt="신하들의 하례를 받는 황제 유비" loading="lazy" decoding="async">
+    <div><h3>천하 통일</h3><p>통일을 이루면 군주와 공신들이 지나온 싸움과 떠난 사람들을 함께 돌아봅니다. 그 판의 기록에서 이야기를 골라 볼 때마다 다릅니다. 유비의 한실 재건처럼 세력마다 다른 결말도 있습니다.</p></div>
   </div>
 </section>
 
-<section class="graphics" id="graphics" data-swap>
-  <div class="graphics-head">
-    <h2>원작과 리마스터</h2>
-    <p>게임을 하다가 단축키 하나로 그래픽을 바꿀 수 있습니다. 창과 단추의 자리는 같습니다.</p>
-  </div>
-  <div class="swap">
-    <img data-under src="img/compare-spring-f2.webp" width="1600" height="900" alt="원작 그래픽의 봄 지도" loading="lazy">
-    <img data-over src="img/compare-spring-f3.webp" width="1600" height="900" alt="리마스터 그래픽의 봄 지도" loading="lazy">
-  </div>
-  <div class="caps" role="group" aria-label="그래픽">
-    <button type="button" class="cap" data-look="f2" aria-pressed="false"><b>F2</b><span>원작</span></button>
-    <button type="button" class="cap" data-look="f3" aria-pressed="true"><b>F3</b><span>리마스터</span></button>
-  </div>
-  <div class="tabs" role="group" aria-label="비교할 화면">
-    <button type="button" data-scene="spring" aria-pressed="true">봄 지도</button>
-    <button type="button" data-scene="battle-near" aria-pressed="false">전장</button>
-    <button type="button" data-scene="battle-wide" aria-pressed="false">전장 전체</button>
-    <button type="button" data-scene="officer" aria-pressed="false">장수 창</button>
-  </div>
-</section>
-
-<section class="season" id="season" data-season="0">
-  <img src="img/season-spring.webp" width="2200" height="1238" alt="봄 지도" loading="lazy">
-  <img src="img/season-summer.webp" width="2200" height="1238" alt="여름 지도" loading="lazy">
-  <img src="img/season-autumn.webp" width="2200" height="1238" alt="가을 지도" loading="lazy">
-  <img src="img/season-winter.webp" width="2200" height="1238" alt="겨울 지도" loading="lazy">
-  <canvas data-weather aria-hidden="true"></canvas>
-  <div class="season-copy">
-    <h2>네 계절의 지도</h2>
-    <p>달이 바뀌면 지도의 색과 날씨도 달라집니다.</p>
-    <div class="season-picks" role="group" aria-label="계절">
-      <button type="button" aria-pressed="true">봄</button>
-      <button type="button" aria-pressed="false">여름</button>
-      <button type="button" aria-pressed="false">가을</button>
-      <button type="button" aria-pressed="false">겨울</button>
-    </div>
+<section id="make">
+  <header class="head"><h2>편집과 설정</h2><p>새 장수를 등록하고 규칙을 고르고 음악까지 내 뜻대로 바꿉니다.</p></header>
+  <div class="pages">
+    <figure class="first">
+      <button type="button" data-zoom aria-label="신무장 등록 화면 크게 보기"><img src="img/make-officer.avif" srcset="img/make-officer-s.avif 800w, img/make-officer.avif 1600w" sizes="(max-width: 1000px) 100vw, 80vw" width="1600" height="900" alt="새 장수의 능력과 특기를 정하는 화면" loading="lazy" decoding="async"></button>
+      <figcaption><h3>신무장 등록</h3><p>이름과 얼굴, 능력, 특기, 진형을 정해 새 장수를 등록합니다. 자동 단추를 누르면 남은 칸을 서로 맞게 채웁니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="신보물 등록 화면 크게 보기"><img src="img/make-treasure.avif" srcset="img/make-treasure-s.avif 800w, img/make-treasure.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="새 보물의 효과를 정하는 화면" loading="lazy" decoding="async"></button>
+      <figcaption><h3>신보물 등록</h3><p>보물의 이름과 그림, 효과를 정합니다. 새 장수에게 바로 줄 수 있습니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="게임 설정 화면 크게 보기"><img src="img/make-rules.avif" srcset="img/make-rules-s.avif 800w, img/make-rules.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="모드와 레벨, 수명을 고르는 게임 설정 창" loading="lazy" decoding="async"></button>
+      <figcaption><h3>게임 설정</h3><p>난이도와 장수의 수명, 연구 기간, 무술대회의 개최를 고릅니다. 끝나는 조건도 직접 정합니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="군주 선택 화면 크게 보기"><img src="img/make-ruler.avif" srcset="img/make-ruler-s.avif 800w, img/make-ruler.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="중국 전도와 군주 목록이 보이는 군주 선택 화면" loading="lazy" decoding="async"></button>
+      <figcaption><h3>군주 선택</h3><p>군주 한 명으로 시작하거나 여러 군주를 함께 맡습니다. 군주 없이 천하의 흐름만 지켜볼 수도 있습니다.</p></figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom aria-label="사운드 모드 화면 크게 보기"><img src="img/make-sound.avif" srcset="img/make-sound-s.avif 800w, img/make-sound.avif 1600w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="900" alt="곡 목록이 보이는 사운드 모드" loading="lazy" decoding="async"></button>
+      <figcaption><h3>사운드 모드</h3><p>모든 곡을 듣고 내 음악을 더합니다. 계절과 전투, 일기토에 흐를 곡을 정할 수 있습니다.</p></figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="era" id="era" data-rail>
-  <div class="pin">
-    <div class="era-head">
-      <h2>시나리오 17개</h2>
-      <p>183년 황건적의 난부터 234년 오장원에 지는 별까지 이어집니다. 역사 사건은 그림과 대사로 보여 줍니다.</p>
-    </div>
-    <div class="rail-box" tabindex="0" role="region" aria-label="시나리오와 역사 사건">
-    <ol class="rail">
-      <li><b>183</b><img src="img/era-183.webp" width="960" height="640" alt="" loading="lazy"><h3>황건적의 난</h3></li>
-      <li><b>184</b><img src="img/era-184.webp" width="960" height="640" alt="" loading="lazy"><h3>방랑의 현성</h3></li>
-      <li><b>187</b><img src="img/era-187.webp" width="960" height="640" alt="" loading="lazy"><h3>황건적과 남한</h3></li>
-      <li><b>189</b><img src="img/era-189.webp" width="960" height="640" alt="" loading="lazy"><h3>낙양 불타오르다</h3>
-        <figure><img src="img/era-lvbu.webp" width="960" height="640" alt="" loading="lazy"><figcaption>여포가 동탁을 죽이다</figcaption></figure></li>
-      <li><b>196</b><img src="img/era-196.webp" width="960" height="640" alt="" loading="lazy"><h3>조조의 대두</h3></li>
-      <li><b>197</b><img src="img/era-197.webp" width="960" height="640" alt="" loading="lazy"><h3>여포 토벌전</h3>
-        <figure><img src="img/era-plum.webp" width="960" height="640" alt="" loading="lazy"><figcaption>조조와 유비의 영웅 문답</figcaption></figure></li>
-      <li><b>199</b><img src="img/era-199.webp" width="960" height="640" alt="" loading="lazy"><h3>관도 대전</h3></li>
-      <li><b>200</b><img src="img/era-200.webp" width="960" height="640" alt="" loading="lazy"><h3>패왕 원소</h3></li>
-      <li><b>201</b><img src="img/era-201.webp" width="960" height="640" alt="" loading="lazy"><h3>하북의 폭풍</h3>
-        <figure><img src="img/era-hut.webp" width="960" height="640" alt="" loading="lazy"><figcaption>유비가 삼고초려로 제갈량을 얻다</figcaption></figure></li>
-      <li><b>208</b><img src="img/era-208.webp" width="960" height="640" alt="" loading="lazy"><h3>와룡 출현</h3>
-        <figure><img src="img/era-wind.webp" width="960" height="640" alt="" loading="lazy"><figcaption>제갈량이 동남풍을 부르다</figcaption></figure>
-        <figure><img src="img/era-fire.webp" width="960" height="640" alt="" loading="lazy"><figcaption>황개의 화선이 조조의 함대를 태우다</figcaption></figure></li>
-      <li><b>213</b><img src="img/era-213.webp" width="960" height="640" alt="" loading="lazy"><h3>유비의 입촉</h3></li>
-      <li><b>219</b><img src="img/era-219.webp" width="960" height="640" alt="" loading="lazy"><h3>삼국정립</h3></li>
-      <li><b>223</b><img src="img/era-223.webp" width="960" height="640" alt="" loading="lazy"><h3>오로침공전</h3>
-        <figure><img src="img/era-memorial.webp" width="960" height="640" alt="" loading="lazy"><figcaption>제갈량이 출사표를 올리다</figcaption></figure></li>
-      <li><b>234</b><img src="img/era-234.webp" width="960" height="640" alt="" loading="lazy"><h3>오장원에 지는 별</h3></li>
-      <li class="what-if"><b>가상</b><img src="img/era-heroes.webp" width="960" height="640" alt="" loading="lazy"><h3>영웅집결</h3></li>
-      <li class="what-if"><b>가상</b><img src="img/era-nobunaga.webp" width="960" height="640" alt="" loading="lazy"><h3>노부나가 환생</h3></li>
-      <li class="what-if"><b>가상</b><img src="img/era-seven.webp" width="960" height="640" alt="" loading="lazy"><h3>전국 칠웅</h3></li>
-    </ol>
-    </div>
-  </div>
-</section>
-
-<section class="faces" id="faces">
-  <div class="faces-head">
-    <h2>장수 1,088명</h2>
-    <p>원작과 리마스터, 3DS 얼굴을 게임 중에 단축키로 바꿀 수 있습니다.</p>
-  </div>
-  <div class="walls" aria-hidden="true">
-    <div class="wall"><img src="img/wall-1.webp" width="3840" height="200" alt="" loading="lazy"><img src="img/wall-1.webp" width="3840" height="200" alt="" loading="lazy"></div>
-    <div class="wall back"><img src="img/wall-2.webp" width="3840" height="200" alt="" loading="lazy"><img src="img/wall-2.webp" width="3840" height="200" alt="" loading="lazy"></div>
-    <div class="wall"><img src="img/wall-3.webp" width="3840" height="200" alt="" loading="lazy"><img src="img/wall-3.webp" width="3840" height="200" alt="" loading="lazy"></div>
-  </div>
-  <div class="trio-box">
-    <div class="trio">
-      <figure><img data-set="original" src="img/face-guanyu-original.webp" width="256" height="320" alt="관우, 원작 얼굴"><figcaption><kbd>F4</kbd> 원작</figcaption></figure>
-      <figure><img data-set="remaster" src="img/face-guanyu-remaster.webp" width="256" height="320" alt="관우, 리마스터 얼굴"><figcaption><kbd>F5</kbd> 리마스터</figcaption></figure>
-      <figure><img data-set="3ds" src="img/face-guanyu-3ds.webp" width="256" height="320" alt="관우, 3DS 얼굴"><figcaption><kbd>F6</kbd> 3DS</figcaption></figure>
-    </div>
-    <div class="tabs" role="group" aria-label="장수">
-      <button type="button" data-face="guanyu" aria-pressed="true">관우</button>
-      <button type="button" data-face="lvbu" aria-pressed="false">여포</button>
-      <button type="button" data-face="zhuge" aria-pressed="false">제갈량</button>
-      <button type="button" data-face="caocao" aria-pressed="false">조조</button>
-      <button type="button" data-face="liubei" aria-pressed="false">유비</button>
-      <button type="button" data-face="sunquan" aria-pressed="false">손권</button>
-      <button type="button" data-face="zhangfei" aria-pressed="false">장비</button>
-      <button type="button" data-face="zhaoyun" aria-pressed="false">조운</button>
-    </div>
-  </div>
-  <div class="lives">
-    <figure><img src="img/life-biography.webp" width="1136" height="876" alt="관우의 열전 창" loading="lazy"><figcaption><h3>열전 812편</h3><p>장수의 생애와 일화를 담았습니다.</p></figcaption></figure>
-    <figure><img src="img/life-kin.webp" width="1200" height="887" alt="조조의 배우자와 자녀 다섯이 보이는 혈연 창" loading="lazy"><figcaption><h3>혈연</h3><p>부모와 배우자, 자녀, 의형제를 얼굴로 보여 줍니다.</p></figcaption></figure>
-  </div>
-</section>
-
-<section class="bond" id="bond">
-  <h2>인연과 천하 경영</h2>
-  <div class="panels" data-panels>
-    <button type="button" aria-expanded="true"><img src="img/bond-oath.webp" width="1200" height="800" alt="" loading="lazy"><span><strong>의형제</strong><em>유비, 관우, 장비의 도원결의입니다. 다른 장수끼리도 의형제를 맺을 수 있습니다.</em></span></button>
-    <button type="button" aria-expanded="false"><img src="img/bond-wedding.webp" width="1200" height="800" alt="" loading="lazy"><span><strong>혼인</strong><em>군주의 명령으로 두 장수가 혼인합니다.</em></span></button>
-    <button type="button" aria-expanded="false"><img src="img/bond-child.webp" width="1200" height="800" alt="" loading="lazy"><span><strong>자녀</strong><em>스승을 정해 가르칩니다. 성년이 되면 장수로 등장합니다.</em></span></button>
-    <button type="button" aria-expanded="false"><img src="img/bond-lesson.webp" width="1200" height="800" alt="" loading="lazy"><span><strong>교육</strong><em>스승과 학생을 정해 창술 등 10가지를 가르칩니다.</em></span></button>
-    <button type="button" aria-expanded="false"><img src="img/bond-unique.webp" width="1200" height="800" alt="" loading="lazy"><span><strong>고유 기술</strong><em>세력에 따라 다른 기술 21가지가 있습니다. 얻는 달에 그림과 유래가 나옵니다.</em></span></button>
-    <button type="button" aria-expanded="false"><img src="img/bond-envoy.webp" width="1200" height="800" alt="" loading="lazy"><span><strong>외교</strong><em>동맹을 맺고 진상하고 공격을 요청합니다. 강족, 선비, 남만, 산월과도 외교를 할 수 있습니다.</em></span></button>
-    <button type="button" aria-expanded="false"><img src="img/bond-tribe.webp" width="1200" height="800" alt="" loading="lazy"><span><strong>이민족</strong><em>거점을 토벌하고 계절마다 침입하는 부족을 막습니다.</em></span></button>
-    <button type="button" aria-expanded="false"><img src="img/bond-unified.webp" width="1200" height="800" alt="" loading="lazy"><span><strong>천하 통일</strong><em>마지막 도시를 얻으면 통일 장면이 나옵니다.</em></span></button>
-  </div>
-</section>
-
-<section class="make" id="make">
-  <img src="img/make-officer.webp" width="1600" height="900" alt="새 장수의 능력과 특기, 진형, 열전을 정하는 화면" loading="lazy">
-  <div class="make-copy">
-    <h2>신무장과 보물 등록</h2>
-    <p>이름과 얼굴, 능력, 열전을 정해 새 장수를 등록합니다. 자동 단추를 누르면 남은 칸을 서로 맞게 골라 줍니다. 장수와 보물은 게임 안에서도 고칠 수 있습니다.</p>
-    <figure><img src="img/make-sound.webp" width="1200" height="675" alt="곡 목록이 보이는 사운드 모드" loading="lazy"><figcaption><h3>사운드 모드</h3><p>모든 곡을 듣고 내 음악을 더하고 상황별 배경 음악을 정할 수 있습니다.</p></figcaption></figure>
-  </div>
-</section>
-
-<section class="get" id="download">
-  <img class="get-art" src="img/title.webp" width="2400" height="1350" alt="조조, 유비, 손권과 불타는 적벽을 그린 타이틀 그림" loading="lazy">
-  <div class="get-box">
-    <h2>내려받기</h2>
+<section id="start">
+  <header class="head"><h2>실행과 단축키</h2><p>설치 과정이 없습니다. 압축을 풀고 실행 파일을 열면 바로 시작합니다.</p></header>
+  <div class="get" id="download">
     <div data-soon>
-      <p class="soon">공개를 준비하고 있습니다.</p>
-      <p>첫 공개판이 나오면 이 자리에서 바로 내려받을 수 있습니다.</p>
+      <h3>첫 공개판을 준비하고 있습니다</h3>
+      <p>공개하면 이 자리와 맨 위의 다운로드 단추로 바로 받을 수 있습니다.</p>
     </div>
     <div data-ready hidden>
-      <p class="soon"><span data-version></span></p>
+      <h3 data-version></h3>
       <ul class="files" data-files></ul>
-      <div class="check">
-        <h3>받은 파일 확인</h3>
-        <p>받은 파일을 고르면 위 SHA-256과 같은지 비교합니다. 파일은 이 PC 밖으로 전송되지 않습니다.</p>
-        <label class="button line">파일 선택<input type="file" data-check></label>
-        <p class="result" data-result role="status"></p>
-      </div>
+      <p>받은 파일을 고르면 위 SHA-256과 같은지 비교합니다. 파일은 이 PC 밖으로 전송되지 않습니다.</p>
+      <label class="button line">파일 확인<input type="file" data-check></label>
+      <p class="result" data-result role="status"></p>
     </div>
-    <div class="notes" data-notes hidden><h3>업데이트 내역</h3></div>
-  </div>
-</section>
-
-<section class="paper" id="install">
-  <div class="wrap">
-    <h2>설치</h2>
     <ol class="steps">
-      <li><strong>원작 폴더 준비</strong> 삼국지5 원작 게임이 들어 있는 폴더가 필요합니다.</li>
-      <li><strong>압축 풀기</strong> 받은 파일을 바탕 화면이나 문서 폴더처럼 쓰기가 되는 폴더에 풉니다.</li>
-      <li><strong>원작 폴더 지정</strong> 첫 실행 화면에 원작 폴더를 끌어 놓습니다. 한 번 지정하면 다음부터는 알아서 찾습니다.</li>
-      <li><strong>화면 선택</strong> 창 모드나 전체 화면을 고르고 시작합니다.</li>
+      <li>받은 파일의 압축을 풉니다. 바탕 화면이나 문서 폴더면 됩니다.</li>
+      <li>폴더 안의 <code>S5UR.exe</code>를 엽니다.</li>
+      <li>창 모드나 전체 화면을 고르면 타이틀이 나옵니다.</li>
     </ol>
-    <div class="two">
-      <div>
-        <h3>필요한 환경</h3>
-        <dl class="facts">
-          <div><dt>운영체제</dt><dd>Windows 10, 11 (64비트)</dd></div>
-          <div><dt>원작 게임</dt><dd>삼국지5 한글판</dd></div>
-          <div><dt>저장 공간</dt><dd>약 3GB</dd></div>
-          <div><dt>화면</dt><dd>16:9, 1600×900 이상 권장</dd></div>
-          <div><dt>추가 설치</dt><dd>없음</dd></div>
-        </dl>
-      </div>
-      <div>
-        <h3>단축키</h3>
-        <dl class="keys">
-          <div><dt><kbd>F1</kbd></dt><dd>도움말</dd></div>
-          <div><dt><kbd>Space</kbd></dt><dd>명령 패널 열기와 닫기</dd></div>
-          <div><dt><kbd>F2</kbd> <kbd>F3</kbd></dt><dd>원작 그래픽, 리마스터 그래픽</dd></div>
-          <div><dt><kbd>F4</kbd> <kbd>F5</kbd> <kbd>F6</kbd></dt><dd>원작, 리마스터, 3DS 얼굴</dd></div>
-          <div><dt><kbd>F7</kbd></dt><dd>휴양</dd></div>
-          <div><dt><kbd>F8</kbd> <kbd>F9</kbd></dt><dd>저장, 불러오기</dd></div>
-          <div><dt><kbd>F11</kbd></dt><dd>전체 화면과 창 모드 전환</dd></div>
-          <div><dt><kbd>F12</kbd></dt><dd>화면 저장</dd></div>
-        </dl>
-      </div>
-    </div>
-    <h2 id="faq">자주 묻는 질문</h2>
-    <div class="faq">
-      <details><summary>원작 게임이 꼭 필요한가요?</summary><p>필요합니다. 리메이크는 원작 폴더의 자료를 읽어 실행되고 내려받는 파일에는 원작 게임이 들어 있지 않습니다. 원작 폴더의 파일은 읽기만 하고 고치지 않습니다.</p></details>
-      <details data-release hidden><summary>백신이나 윈도우가 실행을 막으면 어떻게 하나요?</summary><p>개인이 만든 프로그램이라 서명이 없어 경고가 뜰 수 있습니다. 이 페이지에서 받은 파일인지 SHA-256으로 먼저 확인해 주세요. 값이 다르면 실행하지 말고 다시 내려받아 주세요.</p></details>
-      <details><summary>원작 그래픽으로만 할 수 있나요?</summary><p>할 수 있습니다. <kbd>F2</kbd>를 누르면 원작 그래픽, <kbd>F4</kbd>를 누르면 원작 얼굴이 나옵니다.</p></details>
-      <details><summary>창 크기를 바꿀 수 있나요?</summary><p>바꿀 수 있습니다. 창 테두리를 끌면 16:9 비율로 조절되고 다음에도 그 크기로 열립니다. 전체 화면은 <kbd>F11</kbd>로 바꿉니다.</p></details>
-      <details data-release hidden><summary>새 판으로 바꿀 때 저장은 어떻게 옮기나요?</summary><p>이전 폴더의 <code>userdata</code> 폴더를 새 폴더에 복사하면 됩니다.</p></details>
-      <details><summary>맥이나 휴대폰에서도 되나요?</summary><p>윈도우에서만 됩니다.</p></details>
-    </div>
-    <p class="fine" data-issues hidden>오류 신고: <a href="#" rel="noopener">신고 페이지</a></p>
+    <p>Windows 10과 11의 64비트에서 실행됩니다. 저장 공간은 3GB가 필요하고 화면은 1600×900 이상을 권합니다. 따로 설치할 프로그램은 없습니다.</p>
   </div>
+  <ul class="keys" aria-label="단축키">
+    <li><kbd>F1</kbd>도움말</li>
+    <li><kbd>F2</kbd>원작 그래픽</li>
+    <li><kbd>F3</kbd>리마스터 그래픽</li>
+    <li><kbd>F4</kbd>원작 얼굴</li>
+    <li><kbd>F5</kbd>리마스터 얼굴</li>
+    <li><kbd>F6</kbd>3DS 얼굴</li>
+    <li><kbd>F7</kbd>휴양</li>
+    <li><kbd>F8</kbd>저장</li>
+    <li><kbd>F9</kbd>불러오기</li>
+    <li><kbd>F11</kbd>전체 화면</li>
+    <li><kbd>F12</kbd>화면 저장</li>
+    <li><kbd>Space</kbd>명령 패널</li>
+  </ul>
+  <dl class="notes">
+    <div><dt>자동 저장</dt><dd>달이 시작될 때와 전쟁 직전에 저장됩니다. 최근 열 칸까지 되돌아갈 수 있습니다.</dd></div>
+    <div><dt>창 크기</dt><dd>창 테두리를 끌어 크기를 바꿉니다. 커진 만큼 그림과 글자도 선명하게 그립니다.</dd></div>
+    <div><dt>원작과 같은 점, 다른 점</dt><dd>내정과 전투의 계산은 삼국지5의 규칙을 옮긴 것입니다. 화면과 조작을 새로 만들었고 시나리오와 장수, 특기, 진형, 인연, 사건, 결말을 더했습니다.</dd></div>
+    <div><dt>원작 그래픽</dt><dd>게임 중에 <kbd>F2</kbd>를 누르면 원작 그래픽으로 바뀝니다. 이 페이지의 게임 화면은 모두 리마스터 그래픽입니다.</dd></div>
+    <div data-release hidden><dt>실행 경고</dt><dd>개인이 만든 프로그램이라 서명이 없어 백신이나 윈도우의 경고가 뜰 수 있습니다. 이 페이지에서 받은 파일인지 SHA-256으로 먼저 확인해 주세요. 값이 다르면 실행하지 말고 다시 내려받아 주세요.</dd></div>
+    <div data-release hidden><dt>저장 옮기기</dt><dd>이전 폴더의 <code>userdata</code> 폴더를 새 폴더에 복사하면 됩니다.</dd></div>
+  </dl>
+  <div class="news" data-notes hidden><h3>업데이트 내역</h3></div>
+  <p data-issues hidden>오류를 찾으면 <a href="#" rel="noopener">신고 페이지</a>에 알려 주세요.</p>
 </section>
-
-</main>
 
 <footer>
-  <div class="wrap">
-    <p>코에이의 삼국지5를 바탕으로 만든 비공식 팬 제작물입니다. 판매하지 않으며 코에이테크모와 관련이 없습니다.</p>
-    <p>삼국지5와 원작 자료의 권리는 코에이테크모에 있습니다.</p>
-    <a href="#top">맨 위로</a>
-  </div>
+  <p>코에이의 삼국지5를 바탕으로 만든 비공식 팬 제작물입니다. 판매하지 않으며 코에이테크모와 관련이 없습니다. 삼국지5와 원작 자료의 권리는 코에이테크모에 있습니다.</p>
 </footer>
-<script src="release.js"></script>
-<script src="site.js"></script>
+</main>
+
+<dialog class="zoom" data-dialog aria-label="크게 본 게임 화면"><img alt="" width="1600" height="900"><p></p><button type="button">닫기</button></dialog>
+<script src="release.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>
