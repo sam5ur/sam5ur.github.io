@@ -53,7 +53,7 @@ main > section { padding: clamp(48px, 5vw, 84px) var(--pad) 0; scroll-margin-top
 /* screens, laid like the open pages of a guide: a first one across the whole width, the others in two columns that never line up */
 .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(18px, 2.4vw, 40px); }
 .pages figure { margin-bottom: 34px; } .pages figure:nth-child(even) { margin-top: 0; } .pages figure:nth-child(odd):not(.first) { margin-top: 72px; margin-bottom: -38px; }
-.pages figure:last-child { margin-bottom: 0; }
+.pages figure:last-child { margin-bottom: 0; } .pages.pair figure:nth-child(n) { margin-block: 0; }
 .pages .first { grid-column: 1 / -1; display: grid; margin: 0 calc(var(--pad) * -1) 34px; } .pages .first figcaption { margin: 0 var(--pad); }
 .pages button { display: block; width: 100%; cursor: zoom-in; border: 1px solid var(--line); } .pages .first button { border-width: 1px 0; }
 .pages button:hover { border-color: var(--text); } .pages img { width: 100%; aspect-ratio: 16 / 9; }
@@ -61,6 +61,19 @@ figcaption h3 { margin-top: 12px; } figcaption p { max-width: 40em; color: var(-
 
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(270px, 36cqw, 460px); gap: 16px; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--pad); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .strip li { scroll-snap-align: start; } .strip img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); } .strip h3 { margin-top: 12px; } .strip p { color: var(--soft); font-size: 16px; line-height: 1.6; }
+
+/* a family, year by year: the time on the left, the picture, the words */
+.years { border-top: 1px solid var(--line); }
+.years li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr) minmax(0, 19em); gap: 0 clamp(18px, 2.4vw, 36px); padding: 30px 0 34px; border-bottom: 1px solid var(--line); }
+.years b { font: 800 clamp(23px, 2.1vw, 32px)/1.2 var(--display); } .year-words { grid-column: 3; grid-row: 1; } .year-words h3 { font: 800 22px/1.35 var(--display); } .year-words p { margin-top: 8px; color: var(--soft); font-size: 16px; } .year-pictures { grid-column: 2; grid-row: 1; }
+.years button { display: block; width: 100%; border: 1px solid var(--line); cursor: zoom-in; } .years button:hover { border-color: var(--text); } .years img { width: 100%; height: auto; }
+.years .wide .year-words { grid-column: 2 / -1; max-width: 44em; } .years .wide .year-pictures { grid-column: 2 / -1; grid-row: 2; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 24px); margin-top: 20px; } .years .wide button:first-child:nth-last-child(3) { grid-column: 1 / -1; }
+.years + .scene { margin-top: clamp(40px, 5vw, 72px); }
+
+@container (max-width: 980px) { .years .year-words { grid-column: 2 / -1; max-width: 44em; } .years .year-pictures { grid-column: 2 / -1; grid-row: 2; margin-top: 18px; } }
+
+/* everything there is */
+.all { columns: 3 250px; column-gap: clamp(24px, 3vw, 48px); } .all div { break-inside: avoid; padding-bottom: 28px; } .all h3 { padding-bottom: 6px; border-bottom: 2px solid var(--line); font: 800 22px/1.35 var(--display); } .all li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.5; }
 
 /* the finishing moves */
 .stage { --tint: 70 235 106; position: relative; display: grid; align-content: end; margin: 0 calc(var(--pad) * -1); min-height: clamp(520px, 58cqw, 860px); padding: 0 var(--pad) 22px; overflow: hidden; isolation: isolate; background: #140d08; color: #fff; }
@@ -101,7 +114,7 @@ figcaption h3 { margin-top: 12px; } figcaption p { max-width: 40em; color: var(-
 .news ul { list-style: disc; padding-left: 20px; margin: 4px 0 14px; }
 footer { margin-top: 60px; padding: 24px var(--pad) 32px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
 
-.zoom { width: min(1600px, 98vw, 168vh); max-width: none; padding: 0; border: 0; background: var(--seal); color: #fff; } .zoom::backdrop { background: rgb(44 20 11 / .9); } .zoom img { width: 100%; } .zoom p { padding: 10px 100px 12px 16px; min-height: 48px; font-size: 16px; } .zoom button { position: absolute; right: 8px; bottom: 5px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 4px; }
+.zoom { width: min(1600px, 98vw, 168vh); max-width: none; padding: 0; border: 0; background: var(--seal); color: #fff; } .zoom::backdrop { background: rgb(44 20 11 / .9); } .zoom img { width: 100%; height: auto; max-height: calc(100svh - 110px); object-fit: contain; } .zoom p { padding: 10px 100px 12px 16px; min-height: 48px; font-size: 16px; } .zoom button { position: absolute; right: 8px; bottom: 5px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 4px; }
 
 @container (max-width: 760px) { .stage-picks { grid-template-columns: repeat(6, 1fr); } .stage { min-height: 700px; } .stage-man { height: 70%; bottom: 170px; } }
 @media (max-height: 800px) and (min-width: 1001px) { .rail { padding-top: 14px; } .rail h1 img { max-width: 190px; } .lead { margin: 6px 0 12px; font-size: 15px; } .rail .button { min-height: 50px; } .rail nav { margin-top: 12px; } .rail nav a { padding-block: 5px; font-size: 17px; } }
@@ -113,7 +126,8 @@ footer { margin-top: 60px; padding: 24px var(--pad) 32px; border-top: 1px solid 
 }
 @media (max-width: 700px) {
   body { font-size: 16px; } .head p { font-size: 17px; }
-  .pages, .aside, .get { grid-template-columns: minmax(0, 1fr); } .pages figure, .pages figure:nth-child(odd):not(.first) { margin: 0 0 30px; } .pages .first { margin: 0 calc(var(--pad) * -1) 30px; }
+  .pages, .aside, .get { grid-template-columns: minmax(0, 1fr); } .pages figure, .pages figure:nth-child(odd):not(.first) { margin: 0 0 30px; } .pages .first { margin: 0 calc(var(--pad) * -1) 30px; } .pages.pair figure + figure { margin-top: 30px; }
+  .years li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .years b { color: var(--soft); font-size: 18px; } .years li .year-words, .years li .year-pictures, .years .wide .year-words, .years .wide .year-pictures { grid-column: 1; grid-row: auto; margin-top: 0; } .years li .year-pictures { margin-top: 12px; } .years .wide .year-pictures { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
   .aside .film { order: 0; margin: 0 calc(var(--pad) * -1); border-width: 1px 0; }
   .seasons { grid-template-columns: 1fr 1fr; } .seasons div { aspect-ratio: 4 / 5; } .seasons div:nth-child(3) { border-left: 0; } .seasons div:nth-child(n + 3) { border-top: 1px solid var(--line); } .seasons canvas { display: none; }
   .faces { overflow-x: auto; } .faces img { width: 960px; max-width: none; } .faces figcaption { position: sticky; left: 0; }
