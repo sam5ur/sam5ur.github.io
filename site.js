@@ -146,6 +146,7 @@ if (R.report) {
     busy = send.disabled = true; say("보내는 중입니다. 이 페이지를 닫지 말아 주세요.");
     try {
       const report = Object.fromEntries(new FormData(form)); report.files = [];
+      report.version = files.map(f => /^S5UR-bug-([\d.]+)_/.exec(f.name)).find(Boolean)?.[1] || "";   // the game puts its version into the name of the F10 bundle
       for (const f of files) report.files.push({ name: f.name, data: await base64(f.blob) });
       const answer = await (await fetch(R.report, { method: "POST", body: JSON.stringify(report), signal: AbortSignal.timeout(120000) })).json();   // a plain text body: the web app cannot answer a preflight
       if (answer.ok) {
