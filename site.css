@@ -1,7 +1,7 @@
 /* An old red silk: the dragon and the phoenix are the woven grounds of the game's own windows, dyed to the vermilion of the first edition's box. One plate stays at the left with the name, the download and the chapters; the rest of the window belongs to the game's screens, whose own blue is the only blue here. */
-@font-face { font-family: "UR Title"; src: url(font/title.woff2?v=7a9cd10d) format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "UR Body"; src: url(font/body-400.woff2?v=26de15f9) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "UR Body"; src: url(font/body-600.woff2?v=352cb9ba) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "UR Title"; src: url(font/title.woff2?v=0b8669fa) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "UR Body"; src: url(font/body-400.woff2?v=e86da1e4) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "UR Body"; src: url(font/body-600.woff2?v=be016666) format("woff2"); font-weight: 600; font-display: swap; }
 :root {
   --seal: #541309; --flame: #541309 url(img/silk-phoenix.avif?v=66320958) 0 0 / 288px; --deep: #350a04; --field: #862511; --line: #d49a7c; --hair: rgb(255 226 206 / .3);
   --text: #fff; --soft: #ffe2d0; --light: #fff; --light-soft: #ffe4d3;
@@ -130,8 +130,8 @@ figcaption h3 { margin-top: 12px; } figcaption p { max-width: 40em; color: var(-
 /* the start */
 .get { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px clamp(24px, 4vw, 64px); padding: clamp(22px, 2.6vw, 40px); background: var(--flame); color: #fff; scroll-margin-top: 120px; } .get h3 { font: 800 clamp(22px, 2vw, 28px)/1.35 var(--display); margin-bottom: 6px; } .get > p { grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid var(--hair); }
 .steps { counter-reset: s; } .steps li { position: relative; counter-increment: s; padding: 4px 0 8px 42px; } .steps li::before { content: counter(s); position: absolute; left: 0; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--seal); font: 600 16px/28px var(--body); text-align: center; }
-.files li { display: grid; gap: 4px; padding: 10px 0 18px; } .files small { color: var(--light-soft); font-size: 15px; } .files .button { justify-self: start; margin-top: 8px; } .hash { font-family: Consolas, monospace; }
-.button.line { display: inline-flex; margin-top: 12px; min-height: 46px; background: none; color: #fff; border: 1px solid var(--line); box-shadow: none; font-size: 17px; cursor: pointer; } .button.line input { position: absolute; opacity: 0; width: 1px; height: 1px; } .button.line:focus-within { outline: 3px solid #fff; outline-offset: 3px; } .result { margin-top: 10px; font-weight: 600; }
+.files li { display: grid; gap: 4px; padding: 10px 0 18px; } .files small { color: var(--light-soft); font-size: 15px; } .files .button { justify-self: start; margin-top: 8px; }
+.button.line { display: inline-flex; margin-top: 12px; min-height: 46px; background: none; color: #fff; border: 1px solid var(--line); box-shadow: none; font-size: 17px; cursor: pointer; } .button.line input { position: absolute; opacity: 0; width: 1px; height: 1px; } .button.line:focus-within { outline: 3px solid #fff; outline-offset: 3px; }
 .keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px 20px; margin: 44px 0; } .keys kbd { min-width: 62px; margin-right: 12px; }
 .notes { columns: 2; column-gap: clamp(24px, 4vw, 64px); } .notes > div { break-inside: avoid; padding: 0 0 22px; } .notes dt { font-weight: 600; font-size: 18px; } .notes dd { color: var(--soft); font-size: 16px; }
 .report { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(24px, 4vw, 48px); padding: clamp(22px, 2.6vw, 40px); background: var(--flame); color: #fff; }

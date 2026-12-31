@@ -87,17 +87,17 @@ $$("[data-film]").forEach(film => {
 }
 
 /* release.js decides what the download part shows */
-const R = window.RELEASE || {}, files = (R.files || []).filter(f => f.sha256), ready = files.every(f => f.url);
+const R = window.RELEASE || {}, files = (R.files || []).filter(f => f.url);
 const size = n => n >= 1e9 ? (n / 1e9).toFixed(2) + "GB" : Math.round(n / 1e6) + "MB";
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 if (files.length) {
   $("[data-soon]").hidden = true; $("[data-ready]").hidden = false;
-  $("[data-version]").textContent = `버전 ${R.version}, ${R.date}`; $("[data-later]").hidden = ready;
-  $$("[data-state]").forEach(e => { e.textContent = `버전 ${R.version}, ${ready ? size(files.reduce((n, f) => n + f.size, 0)) : "다운로드 준비 중"}`; });
-  if (ready && files.length === 1) $$("[data-get]").forEach(a => { a.href = files[0].url; });   // one file: the first screen's button starts it at once
+  $("[data-version]").textContent = `버전 ${R.version}, ${R.date}`;
+  $$("[data-state]").forEach(e => { e.textContent = `버전 ${R.version}, ${size(files.reduce((n, f) => n + f.size, 0))}`; });
+  if (files.length === 1) $$("[data-get]").forEach(a => { a.href = files[0].url; });   // one file: the first screen's button starts it at once
   for (const f of files) {
-    const li = el("li"); li.append(el("strong", f.name), el("small", `${f.file}, ${size(f.size)}`), el("small", `SHA-256 ${f.sha256}`, "hash")); $("[data-files]").append(li);
-    if (f.url) { const a = el("a", "다운로드", "button"); a.href = f.url; li.append(a); }
+    const li = el("li"); li.append(el("strong", f.name), el("small", `${f.file}, ${size(f.size)}`)); $("[data-files]").append(li);
+    const a = el("a", "다운로드", "button"); a.href = f.url; li.append(a);
   }
   $$("[data-release]").forEach(e => { e.hidden = false; });
 }
@@ -161,41 +161,3 @@ if ((R.notes || []).length) {
   const box = $("[data-notes]"); box.hidden = false;
   for (const n of R.notes) { const u = el("ul"); n.items.forEach(t => u.append(el("li", t))); box.append(el("strong", `${n.version}, ${n.date}`), u); }
 }
-
-/* SHA-256 of a file of any size, read piece by piece (crypto.subtle needs the whole file in memory) */
-class Sha256 {
-  static K = (() => { const k = [], prime = n => { for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; }; for (let n = 2; k.length < 64; n++) if (prime(n)) k.push((Math.cbrt(n) % 1) * 2 ** 32 | 0); return new Int32Array(k); })();
-  h = new Int32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]); w = new Int32Array(64); rest = new Uint8Array(0); length = 0;
-  blocks(d) {
-    const { h, w } = this, K = Sha256.K, n = d.length - d.length % 64;
-    for (let o = 0; o < n; o += 64) {
-      for (let i = 0, p = o; i < 16; i++, p += 4) w[i] = d[p] << 24 | d[p + 1] << 16 | d[p + 2] << 8 | d[p + 3];
-      for (let i = 16; i < 64; i++) { const x = w[i - 15], y = w[i - 2]; w[i] = w[i - 16] + ((x >>> 7 | x << 25) ^ (x >>> 18 | x << 14) ^ x >>> 3) + w[i - 7] + ((y >>> 17 | y << 15) ^ (y >>> 19 | y << 13) ^ y >>> 10) | 0; }
-      let [a, b, c, e4, e, f, g, k] = h;
-      for (let i = 0; i < 64; i++) {
-        const t = k + ((e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7)) + (e & f ^ ~e & g) + K[i] + w[i] | 0;
-        const u = ((a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10)) + (a & b ^ a & c ^ b & c) | 0;
-        k = g; g = f; f = e; e = e4 + t | 0; e4 = c; c = b; b = a; a = t + u | 0;
-      }
-      h[0] += a; h[1] += b; h[2] += c; h[3] += e4; h[4] += e; h[5] += f; h[6] += g; h[7] += k;
-    }
-    return d.subarray(n);
-  }
-  add(d) { this.length += d.length; if (this.rest.length) { const j = new Uint8Array(this.rest.length + d.length); j.set(this.rest); j.set(d, this.rest.length); d = j; } this.rest = this.blocks(d).slice(); }
-  end() {
-    const r = this.rest, p = new Uint8Array(r.length < 56 ? 64 : 128), v = new DataView(p.buffer); p.set(r); p[r.length] = 0x80;
-    v.setUint32(p.length - 8, Math.floor(this.length / 2 ** 29)); v.setUint32(p.length - 4, this.length * 8 % 2 ** 32); this.blocks(p);
-    return [...this.h].map(x => (x >>> 0).toString(16).padStart(8, "0")).join("");
-  }
-}
-window.Sha256 = Sha256;
-$("[data-check]").addEventListener("change", async e => {
-  const file = e.target.files[0], out = $("[data-result]"); if (!file) return;
-  const hash = new Sha256(), step = 8 << 20;
-  try {
-    for (let at = 0; at < file.size; at += step) { hash.add(new Uint8Array(await file.slice(at, at + step).arrayBuffer())); out.textContent = `${file.name} 파일을 확인하고 있습니다. ${Math.floor(Math.min(at + step, file.size) / file.size * 100)}%`; await new Promise(r => setTimeout(r)); }
-    const got = hash.end(), same = files.find(f => f.sha256.toLowerCase() === got);
-    out.textContent = same ? `일치합니다. ${same.name} (${same.file})` : `일치하지 않습니다. 실행하지 말고 다시 내려받아 주세요. 받은 파일의 값: ${got}`;
-  } catch { out.textContent = "파일을 읽지 못했습니다. 다시 골라 주세요."; }
-  e.target.value = "";
-});
