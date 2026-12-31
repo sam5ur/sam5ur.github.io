@@ -87,17 +87,17 @@ $$("[data-film]").forEach(film => {
 }
 
 /* release.js decides what the download part shows */
-const R = window.RELEASE || {}, files = (R.files || []).filter(f => f.url && f.sha256);
+const R = window.RELEASE || {}, files = (R.files || []).filter(f => f.sha256), ready = files.every(f => f.url);
 const size = n => n >= 1e9 ? (n / 1e9).toFixed(2) + "GB" : Math.round(n / 1e6) + "MB";
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 if (files.length) {
   $("[data-soon]").hidden = true; $("[data-ready]").hidden = false;
-  $("[data-version]").textContent = [R.version, R.date].filter(Boolean).join(", ");
-  $$("[data-state]").forEach(e => { e.textContent = `${R.version}, ${size(files.reduce((n, f) => n + f.size, 0))}`; });
-  if (files.length === 1) $$("[data-get]").forEach(a => { a.href = files[0].url; });   // one file: the first screen's button starts it at once
+  $("[data-version]").textContent = `버전 ${R.version}, ${R.date}`; $("[data-later]").hidden = ready;
+  $$("[data-state]").forEach(e => { e.textContent = `버전 ${R.version}, ${ready ? size(files.reduce((n, f) => n + f.size, 0)) : "다운로드 준비 중"}`; });
+  if (ready && files.length === 1) $$("[data-get]").forEach(a => { a.href = files[0].url; });   // one file: the first screen's button starts it at once
   for (const f of files) {
-    const li = el("li"), a = el("a", "다운로드", "button"); a.href = f.url;
-    li.append(el("strong", f.name), el("small", `${f.file}, ${size(f.size)}`), el("small", `SHA-256 ${f.sha256}`, "hash"), a); $("[data-files]").append(li);
+    const li = el("li"); li.append(el("strong", f.name), el("small", `${f.file}, ${size(f.size)}`), el("small", `SHA-256 ${f.sha256}`, "hash")); $("[data-files]").append(li);
+    if (f.url) { const a = el("a", "다운로드", "button"); a.href = f.url; li.append(a); }
   }
   $$("[data-release]").forEach(e => { e.hidden = false; });
 }
