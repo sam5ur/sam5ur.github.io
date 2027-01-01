@@ -1,7 +1,7 @@
 /* An old red silk: the dragon and the phoenix are the woven grounds of the game's own windows, dyed to the vermilion of the first edition's box. One plate stays at the left with the name, the download and the chapters; the rest of the window belongs to the game's screens, whose own blue is the only blue here. */
-@font-face { font-family: "UR Title"; src: url(font/title.woff2?v=0b8669fa) format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "UR Body"; src: url(font/body-400.woff2?v=e86da1e4) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "UR Body"; src: url(font/body-600.woff2?v=be016666) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "UR Title"; src: url(font/title.woff2?v=086ead9e) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "UR Body"; src: url(font/body-400.woff2?v=b185631e) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "UR Body"; src: url(font/body-600.woff2?v=71204d19) format("woff2"); font-weight: 600; font-display: swap; }
 :root {
   --seal: #541309; --flame: #541309 url(img/silk-phoenix.avif?v=66320958) 0 0 / 288px; --deep: #350a04; --field: #862511; --line: #d49a7c; --hair: rgb(255 226 206 / .3);
   --text: #fff; --soft: #ffe2d0; --light: #fff; --light-soft: #ffe4d3;
@@ -50,7 +50,7 @@ code { font: 500 .92em/1.5 Consolas, monospace; padding: 1px 6px; border-radius:
 .rail .button { flex: none; }
 .state { margin-top: 9px; text-align: center; font-size: 15px; }
 .rail nav { display: grid; margin: 20px -24px 0; border-top: 1px solid var(--hair); }
-.rail nav a { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 24px; border-bottom: 1px solid var(--hair); font: 800 18px/1.4 var(--display); text-decoration: none; }
+.rail nav a { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 6px 24px; border-bottom: 1px solid var(--hair); font: 800 18px/1.4 var(--display); text-decoration: none; }
 .rail nav small { color: var(--light-soft); font: 400 14px/1.4 var(--body); white-space: nowrap; }
 .rail nav a:hover { background: rgb(255 255 255 / .12); } .rail nav a[aria-current] { background: var(--deep); box-shadow: inset 5px 0 0 #fff; }
 
@@ -140,8 +140,26 @@ figcaption h3 { margin-top: 12px; } figcaption p { max-width: 40em; color: var(-
 .off { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden; clip-path: inset(50%); }
 .drop { padding: 18px; border: 1px dashed var(--line); border-radius: 4px; } .drop.over { background: rgb(255 226 206 / .16); } .drop .button.line { position: relative; margin: 0; } .drop .button:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; } .drop p { margin-top: 10px; font-size: 16px; } .drop ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .drop li { display: flex; align-items: center; gap: 12px; } .drop li:first-child { margin-top: 14px; } .drop li img { width: 96px; height: 54px; object-fit: contain; background: #000; } .drop li span { min-width: 0; overflow-wrap: anywhere; } .drop li button { flex: none; min-height: 36px; margin-left: auto; padding: 0 14px; border: 1px solid var(--line); border-radius: 4px; background: none; color: #fff; font: inherit; cursor: pointer; }
 .send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; } .send .button { border: 0; cursor: pointer; font-family: inherit; min-width: 160px; } .send .button:disabled { opacity: .6; cursor: default; } .send p { flex: 1 1 260px; font-weight: 600; } .send .bad { padding-left: 12px; border-left: 4px solid #fff; }
-.news ul { list-style: disc; padding-left: 20px; margin: 4px 0 14px; }
 footer { margin-top: 60px; padding: 24px var(--pad) 32px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+
+/* the other pages (site/pages.py): a box for every version, the short list first; the skills in cards; the formations on their own ground */
+:is(.head, figcaption, .all, .patch-more, .arts) a { text-decoration-color: var(--line); text-underline-offset: 4px; }
+.inner main > section:first-child { padding-top: clamp(32px, 3.4vw, 56px); }
+.patch { margin-bottom: clamp(32px, 4vw, 56px); border: 2px solid var(--line); background: rgb(84 19 9 / .55); scroll-margin-top: 20px; }
+.patch > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 18px clamp(18px, 2.4vw, 34px); background: var(--flame); border-bottom: 2px solid var(--line); } .patch > header h3 { font: 800 clamp(28px, 2.8vw, 42px)/1.2 var(--display); } .patch time { color: var(--soft); font-size: 18px; } .tag { padding: 2px 12px; border: 1px solid #fff; border-radius: 4px; font-size: 15px; font-weight: 600; }
+.brief { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 20px clamp(20px, 2.6vw, 44px); padding: 24px clamp(18px, 2.4vw, 34px) 28px; } .brief h4 { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font: 800 22px/1.35 var(--display); } .brief ul { list-style: disc; padding-left: 1.15em; } .brief li { padding: 3px 0; line-height: 1.5; } .brief li::marker { color: var(--line); }
+.brief.one { grid-template-columns: 1fr; } .brief.one ul { columns: 2 260px; column-gap: 44px; }
+.patch-body { padding: 0 clamp(18px, 2.4vw, 34px) 34px; border-top: 2px solid var(--line); } .patch-body .turn { margin: 36px 0 16px; } .patch-more { padding: 0 clamp(18px, 2.4vw, 34px) 26px; color: var(--soft); }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 30px clamp(18px, 2.2vw, 36px); align-items: start; } .shots button { display: block; width: 100%; cursor: zoom-in; border: 1px solid var(--line); } .shots button:hover { border-color: #fff; } .shots img { width: 100%; height: auto; } .shots h5 { margin: 12px 0 0; font: 600 20px/1.4 var(--body); } .shots p { color: var(--soft); font-size: 16px; }
+.shots figure:first-child:nth-last-child(3) { grid-column: 1 / -1; } .shots > div { padding: 2px 18px 16px; border: 1px solid var(--line); }
+.fixes { list-style: disc; padding-left: 1.2em; } .fixes li { padding: 4px 0; } .fixes li::marker { color: var(--line); }
+.note { max-width: 50em; margin: 30px 0 0; color: var(--soft); }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; } .jump a { padding: 6px 14px; border: 1px solid var(--line); background: var(--seal); text-decoration: none; line-height: 1.4; } .jump a:hover { background: var(--deep); border-color: #fff; }
+.arts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; } .arts li { display: flex; flex-direction: column; padding: 14px 18px 15px; border: 1px solid var(--line); background: rgb(84 19 9 / .62); } .arts h4 { display: flex; align-items: center; justify-content: space-between; margin: 0 0 6px; font: 800 23px/1.3 var(--display); } .arts h4 small { padding: 1px 9px; border: 1px solid var(--line); border-radius: 3px; font: 400 14px/1.5 var(--body); } .arts p { font-size: 16px; line-height: 1.6; } .arts .men { margin-top: auto; padding-top: 10px; color: var(--soft); font-size: 15px; }
+.arts + .turn { margin-top: 40px; } .head + .turn { margin-top: 4px; }
+.forms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 24px clamp(16px, 2vw, 30px); } .forms li { display: flex; flex-direction: column; border: 1px solid var(--line); background: rgb(84 19 9 / .62); scroll-margin-top: 20px; } .forms li:target { outline: 3px solid #fff; } .forms img { width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.form-words { flex: 1; padding: 16px 20px 12px; } .forms h4 { margin: 0 0 8px; font: 800 27px/1.25 var(--display); } .forms .origin { margin-top: 8px; color: var(--soft); font-size: 16px; } .forms .done { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--hair); } .done b { margin-right: 10px; padding: 1px 9px 2px; background: #fff; color: var(--seal); border-radius: 3px; font-size: 15px; font-weight: 600; }
+.forms dl { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 26px; padding: 12px 20px 18px; border-top: 1px solid var(--hair); font-size: 15px; } .forms dl div { display: grid; grid-template-columns: 4.4em 1fr; align-items: center; } .forms dd { display: grid; grid-template-columns: 1fr 1.8em; align-items: center; gap: 8px; text-align: right; font-variant-numeric: tabular-nums; } .forms i { height: 8px; background: linear-gradient(90deg, #ffd9a8 var(--v), rgb(0 0 0 / .32) 0); }
 
 .zoom { width: min(1600px, 98vw, 168vh); max-width: none; padding: 0; border: 0; background: var(--seal); color: #fff; } .zoom::backdrop { background: rgb(44 20 11 / .9); } .zoom img { width: 100%; height: auto; max-height: calc(100svh - 110px); object-fit: contain; } .zoom p { padding: 10px 100px 12px 16px; min-height: 48px; font-size: 16px; } .zoom button { position: absolute; right: 8px; bottom: 5px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 4px; }
 
@@ -164,6 +182,7 @@ footer { margin-top: 60px; padding: 24px var(--pad) 32px; border-top: 1px solid 
   .seasons { grid-template-columns: 1fr 1fr; } .seasons div { aspect-ratio: 4 / 5; } .seasons div:nth-child(3) { border-left: 0; } .seasons div:nth-child(n + 3) { border-top: 1px solid var(--line); } .seasons canvas { display: none; }
   .faces { overflow-x: auto; } .faces img { width: 960px; max-width: none; } .faces figcaption { position: sticky; left: 0; }
   .eras { grid-template-columns: 1fr 1fr; } .scene > div, .scene.right > div { position: static; width: auto; border-width: 1px 0 0; padding: 18px var(--pad) 22px; } .scene img { aspect-ratio: 16 / 9; }
+  .brief, .shots { grid-template-columns: minmax(0, 1fr); } .patch { margin-inline: calc(var(--pad) * -1); border-inline: 0; } .arts { grid-template-columns: minmax(0, 1fr); } .forms dl { gap: 5px 16px; padding-inline: 16px; }
   .keys { grid-template-columns: 1fr 1fr; gap: 12px; } .keys kbd { display: block; width: 62px; } .notes { columns: 1; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }

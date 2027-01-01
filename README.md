@@ -3,6 +3,7 @@
 삼국지5의 규칙을 옮기고 화면과 조작을 새로 만든 유저 리메이크입니다.
 
 - 소개와 설치: https://sam5ur.github.io/
+- 패치 내역: https://sam5ur.github.io/patch.html
 - 버전: 1.0 (2026-12-31)
 - 다운로드: https://github.com/sam5ur/sam5ur.github.io/releases/download/1.0/S5UR_WIN_1.0.zip
 - 신고와 건의: https://sam5ur.github.io/#report

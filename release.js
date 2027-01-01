@@ -8,7 +8,4 @@ window.RELEASE = {
   files: [
     { name: "전체 판", file: "S5UR_WIN_1.0.zip", size: 1651322956, url: "https://github.com/sam5ur/sam5ur.github.io/releases/download/1.0/S5UR_WIN_1.0.zip" },   // url: the address of the zip itself
   ],
-  notes: [
-    { version: "1.0", date: "2026-12-31", items: ["첫 공개판"] },
-  ],
 };
