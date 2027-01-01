@@ -1,7 +1,7 @@
 /* An old red silk: the dragon and the phoenix are the woven grounds of the game's own windows, dyed to the vermilion of the first edition's box. One plate stays at the left with the name, the download and the chapters; the rest of the window belongs to the game's screens, whose own blue is the only blue here. */
-@font-face { font-family: "UR Title"; src: url(font/title.woff2?v=086ead9e) format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "UR Body"; src: url(font/body-400.woff2?v=b185631e) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "UR Body"; src: url(font/body-600.woff2?v=71204d19) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "UR Title"; src: url(font/title.woff2?v=4a22af06) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "UR Body"; src: url(font/body-400.woff2?v=4726819d) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "UR Body"; src: url(font/body-600.woff2?v=493c2ecc) format("woff2"); font-weight: 600; font-display: swap; }
 :root {
   --seal: #541309; --flame: #541309 url(img/silk-phoenix.avif?v=66320958) 0 0 / 288px; --deep: #350a04; --field: #862511; --line: #d49a7c; --hair: rgb(255 226 206 / .3);
   --text: #fff; --soft: #ffe2d0; --light: #fff; --light-soft: #ffe4d3;
